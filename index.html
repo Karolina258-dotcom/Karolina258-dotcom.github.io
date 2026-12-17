@@ -174,6 +174,21 @@
   #viewer img{display:block;max-width:96vw;max-height:86vh}
   #viewer .x{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.85)}
   @media (max-width:600px){#viewer{margin:auto;border-radius:16px}}
+  .sync-pill{
+    display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1px solid var(--line);background:rgba(255,255,255,.55);
+    color:var(--muted);border-radius:20px;padding:3px 11px;font:inherit;font-size:12px;cursor:pointer;
+  }
+  .sync-pill i{width:7px;height:7px;border-radius:50%;background:#cbbfb2;display:inline-block}
+  .sync-pill.ok i{background:var(--sage)}
+  .sync-pill.busy i,.sync-pill.pending i{background:var(--gold)}
+  .sync-pill.busy i{animation:pulse 1s infinite alternate}
+  .sync-pill.err{color:#a4545b;border-color:#ecd2cf}
+  .sync-pill.err i{background:var(--rose)}
+  @keyframes pulse{to{opacity:.3}}
+  .sync-box{background:#f6f1ea;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+  .sync-box b{font-weight:600}
+  .sync-box.err{background:var(--rose-soft);color:#8d4c52}
+  .small{font-size:12.5px;color:var(--muted);line-height:1.5}
   .toast{
     position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%) translateY(20px);
     background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;
@@ -189,6 +204,7 @@
     <svg class="garland" id="garland" viewBox="0 0 340 54" aria-hidden="true"></svg>
     <h1>Seznam</h1>
     <div class="sub" id="subtitle"></div>
+    <button class="sync-pill" id="syncPill" type="button"><i></i><span>Synchronizace vypnutá</span></button>
   </header>
 
   <section class="summary" id="summary"></section>
@@ -198,8 +214,9 @@
     <button class="ghost" id="btnPerson">+ Přidat osobu</button>
     <button class="ghost" id="btnExport">Uložit zálohu</button>
     <button class="ghost" id="btnImport">Obnovit ze zálohy</button>
+    <button class="ghost" id="btnSync">Synchronizace</button>
   </footer>
-  <p class="foot-note">Vše se ukládá jen v tomto zařízení a prohlížeči. Zálohu si občas stáhni.</p>
+  <p class="foot-note" id="footNote">Vše se ukládá jen v tomto zařízení a prohlížeči. Zálohu si občas stáhni.</p>
 </div>
 
 <button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Dárek</button>
@@ -259,6 +276,27 @@
   </form>
 </dialog>
 
+<!-- sync dialog -->
+<dialog id="syncDlg">
+  <form class="sheet" id="syncForm" method="dialog" autocomplete="off">
+    <h3><span>Synchronizace</span><button type="button" class="x" data-close>×</button></h3>
+    <div class="sync-box" id="syncInfo"></div>
+    <div id="syncSetup">
+      <label class="f"><span>Soukromý repozitář</span>
+        <input type="text" id="sRepo" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </label>
+      <label class="f"><span>Klíč (token)</span>
+        <input type="password" id="sToken" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+        <div class="hint">Klíč se uloží jen v tomto zařízení.</div>
+      </label>
+    </div>
+    <div class="actions">
+      <button type="button" class="danger hidden" id="syncOff">Odpojit</button>
+      <button type="submit" class="primary" id="syncGo">Připojit</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="viewer"><button type="button" class="x" data-close>×</button><img id="viewerImg" alt="Účtenka"></dialog>
 <input type="file" accept="application/json,.json" id="fileImport" class="hidden">
 <div class="toast" id="toast"></div>
@@ -274,10 +312,15 @@
   const blank = () => ({ people: [], gifts: [] });
   let state;
   try { state = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch { state = blank(); }
-  const save = () => {
+  state.deleted = state.deleted || {};
+  const saveLocal = () => {
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch { toast('Nepodařilo se uložit – málo místa?'); }
   };
+  // every local change: store it and send it to GitHub shortly after
+  const save = () => { saveLocal(); scheduleSync(); };
+  const touch = o => { o.u = Date.now(); return o; };
+  const bury = id => { state.deleted[id] = Date.now(); };
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
   const photos = (() => {
@@ -425,7 +468,7 @@
     const sec = el.closest('.person'); const pid = sec && sec.dataset.pid;
     const li = el.closest('.gift'); const g = li && state.gifts.find(x => x.id === li.dataset.gid);
     switch (el.dataset.act) {
-      case 'toggle': e.stopPropagation(); g.bought = !g.bought; save(); render();
+      case 'toggle': e.stopPropagation(); g.bought = !g.bought; touch(g); save(); render();
         toast(g.bought ? 'Označeno jako koupené' : 'Vráceno mezi nápady'); break;
       case 'photo': e.stopPropagation(); showPhoto(g.photoId); break;
       case 'edit': openGift(g); break;
@@ -523,7 +566,7 @@
   function findOrCreatePerson(name) {
     const n = name.trim();
     let p = state.people.find(x => x.name.toLowerCase() === n.toLowerCase());
-    if (!p) { p = { id: uid(), name: n, budget: 0 }; state.people.push(p); }
+    if (!p) { p = touch({ id: uid(), name: n, budget: 0 }); state.people.push(p); }
     return p;
   }
 
@@ -537,10 +580,13 @@
     const person = findOrCreatePerson(who);
     const g = editing || { id: uid(), created: Date.now() };
     Object.assign(g, { personId: person.id, title: what, price: pr.value, note: $('#fNote').value.trim(), bought: statusBought });
+    touch(g);
     try {
       if (pendingPhoto) {
-        const pid = g.photoId || uid();
+        // a new photo always gets a new id, so a photo file never changes once synced
+        const old = g.photoId, pid = uid();
         await photos.set(pid, pendingPhoto); g.photoId = pid;
+        if (old) await photos.del(old).catch(() => {});
       } else if (pendingPhoto === null && g.photoId) {
         await photos.del(g.photoId); delete g.photoId;
       }
@@ -553,6 +599,7 @@
   $('#giftDelete').onclick = async () => {
     if (!editing || !confirm(`Smazat „${editing.title}“?`)) return;
     if (editing.photoId) { try { await photos.del(editing.photoId); } catch {} }
+    bury(editing.id);
     state.gifts = state.gifts.filter(x => x !== editing);
     save(); render(); dlg.close(); toast('Smazáno');
   };
@@ -577,8 +624,8 @@
     if (!b.valid) return $('#pBudget').focus();
     const clash = state.people.find(x => x !== editingP && x.name.toLowerCase() === name.toLowerCase());
     if (clash) { toast('Tohle jméno už v seznamu je'); return; }
-    if (editingP) Object.assign(editingP, { name, budget: b.value });
-    else state.people.push({ id: uid(), name, budget: b.value });
+    if (editingP) touch(Object.assign(editingP, { name, budget: b.value }));
+    else state.people.push(touch({ id: uid(), name, budget: b.value }));
     save(); render(); pdlg.close();
   });
   $('#personDelete').onclick = async () => {
@@ -586,6 +633,7 @@
     const gs = giftsOf(p.id);
     if (!confirm(gs.length ? `Smazat ${p.name} i ${gs.length} ${plural(gs.length, 'položku', 'položky', 'položek')}?` : `Smazat ${p.name}?`)) return;
     for (const g of gs) if (g.photoId) { try { await photos.del(g.photoId); } catch {} }
+    gs.forEach(g => bury(g.id)); bury(p.id);
     state.gifts = state.gifts.filter(g => g.personId !== p.id);
     state.people = state.people.filter(x => x !== p);
     save(); render(); pdlg.close();
@@ -625,7 +673,7 @@
       const data = JSON.parse(await f.text());
       if (data.app !== 'seznam' || !data.state || !Array.isArray(data.state.people)) throw 0;
       if (!confirm('Nahradit současný seznam obsahem zálohy?')) return;
-      state = { people: data.state.people, gifts: data.state.gifts || [] };
+      state = { people: data.state.people, gifts: data.state.gifts || [], deleted: data.state.deleted || {} };
       try {
         await photos.clear();
         for (const [k, v] of Object.entries(data.photos || {})) await photos.set(k, v);
@@ -634,9 +682,226 @@
     } catch { toast('Tohle nevypadá jako záloha seznamu'); }
   };
 
+  /* ---------- sync with a private GitHub repository ----------
+     data.json holds people, gifts and tombstones of deleted items;
+     photos/<id>.jpg holds receipt photos (never changed once written).
+     Merge rule: per item, the newer edit wins; a deletion wins over older edits. */
+  const SYNC_KEY = 'seznam.sync';
+  let sync = null;
+  try { sync = JSON.parse(localStorage.getItem(SYNC_KEY)); } catch {}
+  const saveSync = () => sync ? localStorage.setItem(SYNC_KEY, JSON.stringify(sync)) : localStorage.removeItem(SYNC_KEY);
+  let syncState = 'off', syncError = '', syncTimer, syncing = false, syncAgain = false;
+
+  const toB64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+  const fromB64 = b64 => Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0));
+  const enc = new TextEncoder(), dec = new TextDecoder();
+
+  class SyncError extends Error { constructor(msg, kind) { super(msg); this.kind = kind; } }
+  async function gh(path, { method = 'GET', body, raw, cfg = sync } = {}) {
+    let r;
+    try {
+      r = await fetch(`https://api.github.com/repos/${cfg.repo}${path}`, {
+        method, cache: 'no-store',
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+          ...(body ? { 'Content-Type': 'application/json' } : {}),
+        },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+    } catch { throw new SyncError('Bez internetu – odešle se, až budeš online.', 'offline'); }
+    if (r.status === 401) throw new SyncError('Klíč neplatí (možná vypršel). Vlož nový v Synchronizaci.', 'auth');
+    if (r.status === 403 && r.headers.get('x-ratelimit-remaining') === '0') throw new SyncError('GitHub teď odmítá – zkusím to za chvíli.', 'temp');
+    if (r.status === 403) throw new SyncError('Klíč nemá oprávnění zapisovat do repozitáře.', 'auth');
+    return r;
+  }
+
+  function mergeList(a, b, deleted) {
+    const map = new Map(), order = [];
+    for (const x of [...a, ...b]) {
+      const cur = map.get(x.id);
+      if (!cur) { map.set(x.id, x); order.push(x.id); }
+      else if ((x.u || 0) > (cur.u || 0)) map.set(x.id, x);
+    }
+    return order.map(id => map.get(id)).filter(x => !(deleted[x.id] >= (x.u || 0)));
+  }
+  function merge(local, remote) {
+    const deleted = { ...(remote.deleted || {}) };
+    for (const [k, v] of Object.entries(local.deleted || {})) deleted[k] = Math.max(v, deleted[k] || 0);
+    let people = mergeList(local.people || [], remote.people || [], deleted);
+    let gifts = mergeList(local.gifts || [], remote.gifts || [], deleted);
+    // same name added on two devices -> keep one person, move the gifts over
+    const byName = new Map();
+    people = people.filter(p => {
+      const k = p.name.trim().toLowerCase(), keep = byName.get(k);
+      if (!keep) { byName.set(k, p); return true; }
+      gifts.forEach(g => { if (g.personId === p.id) { g.personId = keep.id; g.u = Math.max(g.u || 0, deleted[p.id] || 0, Date.now()); } });
+      deleted[p.id] = Math.max(p.u || 0, Date.now());
+      return false;
+    });
+    const ids = new Set(people.map(p => p.id));
+    gifts = gifts.filter(g => ids.has(g.personId) || (deleted[g.id] = Math.max(g.u || 0, Date.now()), false));
+    return { people, gifts, deleted };
+  }
+  const pick = s => ({ people: s.people || [], gifts: s.gifts || [], deleted: s.deleted || {} });
+
+  async function syncPhotos() {
+    const r = await gh('/contents/photos');
+    const remote = new Set();
+    if (r.ok) (await r.json()).forEach(f => remote.add(f.name));
+    else if (r.status !== 404) throw new SyncError(`GitHub hlásí chybu ${r.status}.`, 'temp');
+    let local;
+    try { local = new Set(await photos.keys()); } catch { return; }
+    for (const g of state.gifts) {
+      if (!g.photoId) continue;
+      const name = g.photoId + '.jpg';
+      if (local.has(g.photoId) && !remote.has(name)) {
+        const data = await photos.get(g.photoId);
+        const w = await gh('/contents/photos/' + name, { method: 'PUT', body: { message: 'účtenka', content: data.split(',')[1] } });
+        if (!w.ok && w.status !== 422) throw new SyncError(`Fotku se nepodařilo nahrát (${w.status}).`, 'temp');
+      } else if (!local.has(g.photoId) && remote.has(name)) {
+        const d = await gh('/contents/photos/' + name, { raw: true });
+        if (d.ok) await photos.set(g.photoId, 'data:image/jpeg;base64,' + toB64(new Uint8Array(await d.arrayBuffer())));
+      }
+    }
+  }
+
+  async function syncNow() {
+    if (!sync) return;
+    if (syncing) { syncAgain = true; return; }
+    syncing = true; clearTimeout(syncTimer); setSync('busy');
+    try {
+      let done = false;
+      for (let attempt = 0; attempt < 5 && !done; attempt++) {
+        const r = await gh('/contents/data.json');
+        let remote = pick({}), sha;
+        if (r.ok) { const j = await r.json(); sha = j.sha; remote = pick(JSON.parse(dec.decode(fromB64(j.content)))); }
+        else if (r.status === 404) {
+          const repo = await gh('');
+          if (!repo.ok) throw new SyncError('Repozitář nenašel – zkontroluj název a že k němu klíč má přístup.', 'auth');
+        } else throw new SyncError(`GitHub hlásí chybu ${r.status}.`, 'temp');
+
+        const before = JSON.stringify(pick(state));
+        const merged = merge(pick(state), remote);
+        Object.assign(state, merged);
+        saveLocal();
+        if (JSON.stringify(merged) !== before) render();
+        await syncPhotos();
+        if (JSON.stringify(merged) === JSON.stringify(remote)) { done = true; break; }
+        const w = await gh('/contents/data.json', { method: 'PUT', body: {
+          message: 'seznam', content: toB64(enc.encode(JSON.stringify(merged))), ...(sha ? { sha } : {}) } });
+        if (w.ok) done = true;
+        else if (w.status !== 409 && w.status !== 422) throw new SyncError(`Uložení selhalo (${w.status}).`, 'temp');
+        // 409/422: the other device wrote meanwhile -> read again and merge
+      }
+      if (!done) throw new SyncError('Nepodařilo se sladit – zkusím to znovu.', 'temp');
+      sync.last = Date.now(); saveSync(); setSync('ok');
+      render();
+    } catch (e) {
+      setSync('err', e.message || 'Synchronizace selhala.');
+      if (e.kind !== 'auth') syncTimer = setTimeout(syncNow, 60000);
+    } finally {
+      syncing = false;
+      if (syncAgain) { syncAgain = false; syncNow(); }
+    }
+  }
+  function scheduleSync(delay = 1500) {
+    if (!sync) return;
+    setSync('pending'); clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, delay);
+  }
+  const timeStr = t => new Date(t).toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
+  const dayStr = t => new Date(t).toDateString() === new Date().toDateString() ? timeStr(t)
+    : new Date(t).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' }) + ' ' + timeStr(t);
+  function setSync(st, err) {
+    syncState = sync ? st : 'off';
+    if (st === 'err') syncError = err; else if (st === 'ok') syncError = '';
+    const pill = $('#syncPill');
+    pill.className = 'sync-pill ' + syncState;
+    pill.querySelector('span').textContent = {
+      off: 'Synchronizace vypnutá',
+      pending: 'Čeká na odeslání…',
+      busy: 'Synchronizuji…',
+      ok: sync && sync.last ? 'Synchronizováno ' + dayStr(sync.last) : 'Synchronizováno',
+      err: syncError,
+    }[syncState];
+    $('#footNote').textContent = sync
+      ? 'Seznam se ukládá v zařízení a sám se posílá do tvého soukromého repozitáře na GitHubu.'
+      : 'Vše se ukládá jen v tomto zařízení a prohlížeči. Zálohu si občas stáhni.';
+    if ($('#syncDlg').open) fillSyncDlg();
+  }
+
+  const defaultRepo = () => {
+    const h = location.hostname;
+    return (h.endsWith('.github.io') ? h.split('.')[0] : 'uzivatel') + '/seznam-data';
+  };
+  function fillSyncDlg() {
+    const info = $('#syncInfo');
+    info.classList.toggle('err', syncState === 'err');
+    if (sync) {
+      info.innerHTML = `Připojeno k <b>${esc(sync.repo)}</b>.<br>` + (syncState === 'err'
+        ? esc(syncError)
+        : sync.last ? `Naposledy synchronizováno ${esc(dayStr(sync.last))}.` : 'Zatím neproběhla synchronizace.');
+    } else {
+      info.innerHTML = 'Propoj aplikaci se svým <b>soukromým</b> repozitářem na GitHubu. Pak se seznam sám přenáší mezi telefonem a počítačem.';
+    }
+    $('#syncSetup').classList.toggle('hidden', !!sync && syncState !== 'err');
+    $('#syncOff').classList.toggle('hidden', !sync);
+    $('#syncGo').textContent = sync && syncState !== 'err' ? 'Synchronizovat teď' : (sync ? 'Uložit a zkusit znovu' : 'Připojit');
+  }
+  function openSync() {
+    $('#sRepo').value = sync ? sync.repo : defaultRepo();
+    $('#sToken').value = '';
+    fillSyncDlg();
+    $('#syncDlg').showModal();
+  }
+  $('#syncPill').onclick = openSync;
+  $('#btnSync').onclick = openSync;
+
+  $('#syncForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const setupShown = !$('#syncSetup').classList.contains('hidden');
+    if (!setupShown) { syncNow(); return; }
+    const repo = $('#sRepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/+$/, '');
+    const token = $('#sToken').value.trim() || (sync && sync.token) || '';
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { toast('Název repozitáře má tvar jméno/repozitář'); return $('#sRepo').focus(); }
+    if (!token) { toast('Vlož klíč (token)'); return $('#sToken').focus(); }
+    const btn = $('#syncGo'); btn.disabled = true; btn.textContent = 'Ověřuji…';
+    try {
+      const r = await gh('', { cfg: { repo, token } });
+      if (r.status === 404) throw new SyncError('Repozitář nenašel. Zkontroluj název a že klíč má k němu přístup.');
+      if (!r.ok) throw new SyncError(`GitHub hlásí chybu ${r.status}.`);
+      const info = await r.json();
+      if (!info.private) throw new SyncError('Tenhle repozitář je veřejný – seznam by viděl každý. Použij soukromý.');
+      sync = { repo, token, last: 0 }; saveSync();
+      toast('Připojeno');
+      await syncNow();
+    } catch (err) {
+      toast(err.message || 'Připojení selhalo');
+    } finally { btn.disabled = false; fillSyncDlg(); }
+  });
+  $('#syncOff').onclick = () => {
+    if (!confirm('Odpojit synchronizaci v tomto zařízení? Seznam tady zůstane, jen se přestane přenášet.')) return;
+    sync = null; saveSync(); clearTimeout(syncTimer); setSync('off'); $('#syncDlg').close();
+  };
+
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncNow(); });
+  window.addEventListener('online', () => syncNow());
+  setInterval(() => { if (document.visibilityState === 'visible' && !syncing && syncState !== 'pending') syncNow(); }, 60000);
+
   render();
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+  setSync(sync ? 'ok' : 'off');
+  syncNow();
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    // when a new version takes over, reload once so the page and the offline copy match
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloaded && !document.querySelector('dialog[open]')) { reloaded = true; location.reload(); }
+    });
+    navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+  }
 })();
 </script>
 </body>
