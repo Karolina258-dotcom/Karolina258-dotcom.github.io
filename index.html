@@ -120,12 +120,19 @@
     font-family:var(--serif);font-size:18px;color:#fff;
   }
   .p-name{font-family:var(--serif);font-size:20px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .p-name small{display:block;font-family:var(--sans);font-size:12px;color:var(--muted)}
+  .p-name small{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
   .p-sum{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
   .p-sum small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
   .p-bar{padding:0 16px 10px}
 
   ul.gifts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  /* the gift list slides shut / open under the name */
+  .g-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease}
+  .g-inner{overflow:hidden;min-height:0}
+  .person.collapsed .g-wrap{grid-template-rows:0fr}
+  .chev{display:inline-flex;vertical-align:-2px;margin:0 4px 0 -2px;color:var(--rose);transition:transform .3s ease}
+  .person.collapsed .chev{transform:rotate(-90deg)}
+  .p-head .avatar{cursor:pointer}
   .gift{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
   .gift:last-child{border-bottom:0}
   .gift:active{background:rgba(0,0,0,.02)}
@@ -143,7 +150,7 @@
   .g-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px}
   .g-meta:empty{display:none}
   .g-meta .tag{margin:0}
-  .g-note{font-size:12.5px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere;
+  .g-note{font-size:12.5px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere;margin-top:4px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .g-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding-top:2px}
   .g-icons{display:flex;gap:6px}
@@ -272,10 +279,18 @@
   .sync-box b{font-weight:600}
   .sync-box.err{background:var(--rose-soft);color:#8d4c52}
   .small{font-size:12.5px;color:var(--muted);line-height:1.5}
-  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .themes button{border:2px solid var(--line);background:var(--field);border-radius:16px;padding:12px 6px 10px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
-  .themes button.on{border-color:var(--ink)}
-  .themes i{display:block;height:34px;border-radius:10px;margin-bottom:8px}
+  /* three-way switch at the very bottom; the knob slides under the chosen look */
+  .theme-switch{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:min(320px,100%);margin:18px auto 6px;
+    padding:4px;border-radius:999px;background:var(--seg);border:1px solid var(--line)}
+  .theme-switch .knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:999px;
+    background:var(--sheet);box-shadow:0 1px 4px rgba(0,0,0,.12);transition:transform .25s ease}
+  .theme-switch[data-i="1"] .knob{transform:translateX(100%)}
+  .theme-switch[data-i="2"] .knob{transform:translateX(200%)}
+  .theme-switch button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;
+    padding:8px 4px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;border-radius:999px}
+  .theme-switch button.on{color:var(--ink);font-weight:600}
+  :root[data-theme="cerna"] .theme-switch .knob{background:#3b383d}
+  .theme-switch i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
   .toast{
     position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%) translateY(20px);
     background:var(--ink);color:var(--on-ink);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;
@@ -312,9 +327,14 @@
     <button class="ghost" id="btnExport">Uložit zálohu</button>
     <button class="ghost" id="btnImport">Obnovit ze zálohy</button>
     <button class="ghost" id="btnSync">Synchronizace</button>
-    <button class="ghost" id="btnTheme">Vzhled</button>
   </footer>
   <p class="foot-note" id="footNote">Vše se ukládá jen v tomto zařízení a prohlížeči. Zálohu si občas stáhni.</p>
+  <div class="theme-switch" id="themes" role="radiogroup" aria-label="Vzhled">
+    <span class="knob" aria-hidden="true"></span>
+    <button type="button" role="radio" data-t="ruzova"><i style="background:linear-gradient(135deg,#f3e2df,#b7767c)"></i>Růžová</button>
+    <button type="button" role="radio" data-t="zelena"><i style="background:linear-gradient(135deg,#e2eadd,#4e6e4d)"></i>Zelená</button>
+    <button type="button" role="radio" data-t="cerna"><i style="background:linear-gradient(135deg,#3a3830,#19181a 60%,#c9a66b)"></i>Černá</button>
+  </div>
 </div>
 
 <button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Dárek</button>
@@ -377,17 +397,6 @@
 </dialog>
 
 <!-- theme dialog -->
-<dialog id="themeDlg">
-  <div class="sheet">
-    <h3><span>Vzhled</span><button type="button" class="x" data-close>×</button></h3>
-    <div class="themes" id="themes">
-      <button type="button" data-t="ruzova"><i style="background:linear-gradient(135deg,#f3e2df,#b7767c 55%,#7f8f72)"></i>Růžová</button>
-      <button type="button" data-t="zelena"><i style="background:linear-gradient(135deg,#e2eadd,#4e6e4d 55%,#9c7f52)"></i>Zelená</button>
-      <button type="button" data-t="cerna"><i style="background:linear-gradient(135deg,#3a3830,#19181a 55%,#c9a66b)"></i>Černá</button>
-    </div>
-    <p class="small" style="margin:14px 2px 0">Vzhled platí jen v tomhle zařízení, seznam se nemění. Ikonu na ploše v novém vzhledu dostaneš, když aplikaci na plochu přidáš znovu.</p>
-  </div>
-</dialog>
 
 <!-- sync dialog -->
 <dialog id="syncDlg">
@@ -478,6 +487,9 @@
   const initials = name => name.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
   const personColor = p => COLORS[state.people.indexOf(p) % COLORS.length];
   /* hand-made order: p.o is the position, p.ou when it was set; people without one keep their old place at the end */
+  /* which people have their gifts folded away – remembered on this device only */
+  const collapsed = new Set((() => { try { return JSON.parse(localStorage.getItem('seznam.collapsed')) || []; } catch { return []; } })());
+  const saveCollapsed = () => { try { localStorage.setItem('seznam.collapsed', JSON.stringify([...collapsed])); } catch {} };
   const ordered = list => list.map((p, i) => [p, p.o ?? 1e6 + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
   /* every gift belongs to a year; older gifts without one get the year they were written down */
   const THIS_YEAR = new Date().getFullYear();
@@ -512,6 +524,7 @@
   })();
 
   /* ---------- render ---------- */
+  const ICON_CHEV = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
   const ICON_CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
   const ICON_RECEIPT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3" stroke-linecap="round"/></svg>';
 
@@ -601,26 +614,27 @@
         const left = p.budget - pSpent;
         barHtml = `<div class="p-bar"><div class="bar${left < 0 ? ' over' : ''}"><i style="width:${Math.min(100, pSpent / p.budget * 100)}%"></i></div></div>`;
       }
-      return `<section class="person${all.length ? '' : ' empty-p'}" data-pid="${p.id}">
-        <div class="p-head" data-act="person">
-          <div class="avatar" style="background:${personColor(p)}">${esc(initials(p.name))}</div>
-          <div class="p-name">${esc(p.name)}<small>${sub.join(' · ') || 'zatím nic'}</small>${last.length ? `<span class="last">${year - 1}: ${esc(last.join(', '))}</span>` : ''}</div>
+      return `<section class="person${all.length ? '' : ' empty-p'}${gs.length && collapsed.has(p.id) ? ' collapsed' : ''}" data-pid="${p.id}">
+        <div class="p-head" data-act="${gs.length ? 'fold' : 'person'}">
+          <div class="avatar" data-act="person" style="background:${personColor(p)}" title="Upravit">${esc(initials(p.name))}</div>
+          <div class="p-name">${esc(p.name)}<small>${gs.length ? `<span class="chev" aria-hidden="true">${ICON_CHEV}</span>` : ''}${sub.join(' · ') || 'zatím nic'}</small>${last.length ? `<span class="last">${year - 1}: ${esc(last.join(', '))}</span>` : ''}</div>
           ${all.length || p.budget > 0 ? `<div class="p-sum">${money(pSpent)}${p.budget > 0 ? `<small>z ${money(p.budget)}</small>` : ''}</div>` : ''}
           <button class="plus" data-act="add" aria-label="Přidat dárek pro ${esc(p.name)}">+</button>
         </div>
         ${barHtml}
-        ${gs.length ? `<ul class="gifts">${gs.map(g => `
+        ${gs.length ? `<div class="g-wrap"><div class="g-inner"><ul class="gifts">${gs.map(g => `
           <li class="gift ${g.bought ? 'bought' : 'idea'}" data-gid="${g.id}" data-act="edit">
             <button class="check" data-act="toggle" aria-label="Koupeno">${ICON_CHECK}</button>
             <div class="g-main">
               <div class="g-title">${esc(g.title)}</div>
-              <div class="g-meta">${!g.bought ? '<span class="tag">nápad</span>' : g.wrapped ? '<span class="tag ok">zabaleno</span>' : ''}${g.note ? `<span class="g-note">${esc(g.note)}</span>` : ''}</div>
+              <div class="g-meta">${!g.bought ? '<span class="tag">nápad</span>' : g.wrapped ? '<span class="tag ok">zabaleno</span>' : ''}</div>
+              ${g.note ? `<div class="g-note">${esc(g.note)}</div>` : ''}
             </div>
             <div class="g-side">
               <div class="g-price">${g.price ? money(g.price) : '–'}</div>
               <div class="g-icons">${g.photoId ? `<button class="receipt-btn" data-act="photo" aria-label="Účtenka">${ICON_RECEIPT}</button>` : ''}${g.bought ? `<button class="wrap-btn${g.wrapped ? ' on' : ''}" data-act="wrap" aria-label="Zabaleno">${ICON_BOX}</button>` : ''}</div>
             </div>
-          </li>`).join('')}</ul>` : ''}
+          </li>`).join('')}</ul></div></div>` : ''}
       </section>`;
     }).join('');
   }
@@ -641,10 +655,12 @@
     document.querySelector('meta[name="theme-color"]').content = THEME_META[t][0];
     $('#touchIcon').href = THEME_META[t][1];
     $('#favIcon').href = THEME_META[t][1];
-    $('#themes').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    $('#themes').querySelectorAll('button').forEach((b, i) => {
+      const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
+      if (on) $('#themes').dataset.i = i;
+    });
   }
   applyTheme(document.documentElement.dataset.theme);
-  $('#btnTheme').onclick = () => $('#themeDlg').showModal();
   $('#themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyTheme(b.dataset.t); });
 
   /* ---------- list interactions ---------- */
@@ -758,7 +774,12 @@
       case 'photo': e.stopPropagation(); showPhoto(g.photoId); break;
       case 'edit': openGift(g); break;
       case 'add': e.stopPropagation(); openGift(null, pid); break;
-      case 'person': openPerson(state.people.find(p => p.id === pid)); break;
+      case 'person': e.stopPropagation(); openPerson(state.people.find(p => p.id === pid)); break;
+      case 'fold': {
+        const shut = sec.classList.toggle('collapsed');
+        shut ? collapsed.add(pid) : collapsed.delete(pid); saveCollapsed();
+        el.setAttribute('aria-expanded', !shut); break;
+      }
     }
   });
 
@@ -924,6 +945,7 @@
     if (editing) {
       const g = editing, old = g.photoId;
       Object.assign(g, fields, { personId: findOrCreatePerson(chosen[0]).id });
+      collapsed.delete(g.personId); saveCollapsed();
       if (photoId) g.photoId = photoId;
       else if (pendingPhoto === null) delete g.photoId;
       if (old && old !== g.photoId) await dropPhoto(old, g);
@@ -932,6 +954,7 @@
       return;
     }
     const people = chosen.map(findOrCreatePerson);
+    people.forEach(p => collapsed.delete(p.id)); saveCollapsed();
     for (const person of people) {
       const g = touch({ id: uid(), created: Date.now(), year, personId: person.id, ...fields });
       if (photoId) g.photoId = photoId;
