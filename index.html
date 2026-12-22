@@ -7,11 +7,26 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Seznam">
 <title>Seznam</title>
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png" id="touchIcon">
+<script>
+  // theme: ?vzhled=zelena|cerna|ruzova in the address, or the choice saved on this device
+  (function () {
+    var ok = { ruzova: 1, zelena: 1, cerna: 1 }, t;
+    try { t = new URLSearchParams(location.search).get('vzhled'); } catch (e) {}
+    if (t === 'modra') t = 'zelena'; // the blue theme was retired
+    if (t && ok[t]) { try { localStorage.setItem('seznam.theme', t); } catch (e) {} }
+    else { try { t = localStorage.getItem('seznam.theme'); } catch (e) {} if (t === 'modra') t = 'zelena'; }
+    if (!t || !ok[t]) t = 'ruzova';
+    document.documentElement.dataset.theme = t;
+    if (t !== 'ruzova') document.getElementById('touchIcon').href = 'icon-' + t + '-180.png';
+  })();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4ede3'/%3E%3Cpath d='M18 26h28v26H18z' fill='%23b7767c'/%3E%3Cpath d='M15 20h34v8H15z' fill='%23c98d92'/%3E%3Cpath d='M30 20h4v32h-4z' fill='%23f4ede3'/%3E%3Cpath d='M32 20c-6-10-14-6-10-1 2 2 6 1 10 1zm0 0c6-10 14-6 10-1-2 2-6 1-10 1z' fill='%237f8f72'/%3E%3C/svg%3E">
+<link rel="icon" id="favIcon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4ede3'/%3E%3Cpath d='M18 26h28v26H18z' fill='%23b7767c'/%3E%3Cpath d='M15 20h34v8H15z' fill='%23c98d92'/%3E%3Cpath d='M30 20h4v32h-4z' fill='%23f4ede3'/%3E%3Cpath d='M32 20c-6-10-14-6-10-1 2 2 6 1 10 1zm0 0c6-10 14-6 10-1-2 2-6 1-10 1z' fill='%237f8f72'/%3E%3C/svg%3E">
 <style>
   :root{
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     --bg:#f4ede3;
     --paper:rgba(255,253,249,.86);
     --ink:#3e3530;
@@ -23,8 +38,35 @@
     --sage-soft:#e6ebdf;
     --gold:#c4a26a;
     --shadow:0 1px 2px rgba(80,60,40,.05),0 8px 24px rgba(80,60,40,.07);
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --rose-2:#cc8f94; --rose-line:#e6cbc7; --rose-deep:#8d4c52;
+    --sage-2:#9aa98c; --sage-deep:#5f7052;
+    --glow-a:rgba(214,170,170,.28); --glow-b:rgba(160,180,150,.22);
+    --fab-shadow:150,80,85; --seg:#f1ebe3; --box:#f6f1ea; --sheet:#fffdf9; --check-line:#cbbfb2; --last:#a7988c;
+    --g-line:#8f9d82; --g-leaf:#9aa98c; --g-leaf2:#7f8f72; --g-berry:#c2777d; --g-berry2:#d08f94; --g-bow:#c98d92; --g-bow2:#b7767c;
+    --field:#fff; --soft:rgba(255,255,255,.6); --card-border:rgba(255,255,255,.7); --on-accent:#fff; --on-ink:#fff;
+  }
+  /* černá – tmavá, se zlatými detaily */
+  :root[data-theme="cerna"]{
+    color-scheme:dark;
+    --bg:#19181a; --paper:rgba(38,36,39,.88); --ink:#ece6de; --muted:#a19990; --line:#38343a;
+    --rose:#c9a66b; --rose-soft:#3a3226; --rose-2:#dcc08c; --rose-line:#5c4d36; --rose-deep:#e6cb98;
+    --sage:#8ea58a; --sage-soft:#2b3429; --sage-2:#a9bda4; --sage-deep:#b9cdb3; --gold:#c9a66b;
+    --glow-a:rgba(201,166,107,.10); --glow-b:rgba(130,150,125,.08);
+    --fab-shadow:0,0,0; --seg:#2a282c; --box:#2a282c; --sheet:#222023; --check-line:#5a554f; --last:#827b73;
+    --g-line:#6f7d6b; --g-leaf:#7f9079; --g-leaf2:#5f6f5b; --g-berry:#c9a66b; --g-berry2:#e2c792; --g-bow:#dcc08c; --g-bow2:#c9a66b;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    --field:#2c2a2e; --soft:rgba(255,255,255,.06); --card-border:rgba(255,255,255,.05); --on-accent:#1c1a17; --on-ink:#19181a;
+  }
+  /* zelená varianta – stejně jemná */
+  :root[data-theme="zelena"]{
+    --bg:#eef0e8; --paper:rgba(254,254,250,.86); --ink:#2e342b; --muted:#7c8475; --line:#dde2d4;
+    --rose:#4e6e4d; --rose-soft:#e2eadd; --rose-2:#779473; --rose-line:#c6d5c0; --rose-deep:#385237;
+    --sage:#9c7f52; --sage-soft:#efe7d7; --sage-2:#b9a079; --sage-deep:#735d3a; --gold:#b0904f;
+    --glow-a:rgba(165,190,145,.30); --glow-b:rgba(205,185,140,.20);
+    --fab-shadow:50,80,50; --seg:#e8ebe1; --box:#f0f2ea; --sheet:#fdfdf9; --check-line:#c1c7b6; --last:#939a89;
+    --g-line:#768c6c; --g-leaf:#8ea383; --g-leaf2:#5f7a58; --g-berry:#a9564e; --g-berry2:#c47c70; --g-bow:#779473; --g-bow2:#4e6e4d;
+    --shadow:0 1px 2px rgba(45,60,40,.05),0 8px 24px rgba(45,60,40,.08);
+
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
@@ -32,8 +74,8 @@
     font-family:var(--sans);color:var(--ink);background:var(--bg);
     min-height:100vh;line-height:1.4;
     background-image:
-      radial-gradient(1200px 500px at 110% -10%, rgba(214,170,170,.28), transparent 60%),
-      radial-gradient(900px 500px at -20% 30%, rgba(160,180,150,.22), transparent 60%),
+      radial-gradient(1200px 500px at 110% -10%, var(--glow-a), transparent 60%),
+      radial-gradient(900px 500px at -20% 30%, var(--glow-b), transparent 60%),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23a08c78' stroke-opacity='.14' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M20 14v12M14 20h12M15.8 15.8l8.4 8.4M24.2 15.8l-8.4 8.4'/%3E%3Cpath d='M84 70v8M80 74h8'/%3E%3C/g%3E%3Cg fill='%23a08c78' fill-opacity='.13'%3E%3Ccircle cx='60' cy='30' r='1.4'/%3E%3Ccircle cx='100' cy='100' r='1.6'/%3E%3Ccircle cx='30' cy='90' r='1.2'/%3E%3Ccircle cx='106' cy='22' r='1'/%3E%3C/g%3E%3C/svg%3E");
     background-attachment:fixed,fixed,scroll;
   }
@@ -43,10 +85,17 @@
   .garland{width:100%;max-width:340px;height:54px;display:block;margin:0 auto -6px}
   h1{font-family:var(--serif);font-weight:400;font-size:34px;letter-spacing:.5px;margin:0}
   .sub{color:var(--muted);font-size:13px;letter-spacing:.3px;margin-top:2px}
+  .years{display:inline-flex;align-items:center;gap:4px;margin:6px 0 2px;font-family:var(--serif);font-size:20px;color:var(--ink)}
+  .years button{border:0;background:var(--soft);width:30px;height:30px;border-radius:50%;font-size:18px;line-height:1;color:var(--rose);cursor:pointer}
+  .years button:disabled{opacity:.25;cursor:default}
+  .years span{min-width:64px;font-variant-numeric:tabular-nums}
+  .past-note{font-size:12px;color:var(--rose);margin-top:2px}
+  .p-name .last{display:block;font-family:var(--sans);font-size:12px;color:var(--last);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .person.empty-p .p-name .last{display:block}
 
   .summary{
     margin:18px 0 22px;padding:20px 20px 18px;border-radius:22px;background:var(--paper);
-    box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.7);
+    box-shadow:var(--shadow);border:1px solid var(--card-border);
     display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:end;
     backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
   }
@@ -57,13 +106,13 @@
   .summary .bar{grid-column:1/-1;margin-top:10px}
 
   .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
-  .bar>i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--sage),#9aa98c);transition:width .4s}
-  .bar.over>i{background:linear-gradient(90deg,var(--rose),#cc8f94)}
+  .bar>i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--sage),var(--sage-2));transition:width .4s}
+  .bar.over>i{background:linear-gradient(90deg,var(--rose),var(--rose-2))}
   .bar-note{grid-column:1/-1;font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
 
   .person{
     background:var(--paper);border-radius:20px;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;
-    border:1px solid rgba(255,255,255,.7);
+    border:1px solid var(--card-border);
   }
   .p-head{display:flex;align-items:center;gap:12px;padding:14px 16px 12px;cursor:pointer;user-select:none}
   .avatar{
@@ -77,50 +126,60 @@
   .p-bar{padding:0 16px 10px}
 
   ul.gifts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-  .gift{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+  .gift{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
   .gift:last-child{border-bottom:0}
   .gift:active{background:rgba(0,0,0,.02)}
   .check{
-    width:24px;height:24px;flex:none;border-radius:50%;border:1.5px solid #cbbfb2;background:transparent;
+    width:24px;height:24px;flex:none;border-radius:50%;border:1.5px solid var(--check-line);background:transparent;
     display:grid;place-items:center;padding:0;cursor:pointer;
   }
   .check svg{width:13px;height:13px;opacity:0}
   .gift.bought .check{background:var(--sage);border-color:var(--sage)}
   .gift.bought .check svg{opacity:1}
-  .g-main{flex:1;min-width:0}
-  .g-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .g-note{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gift .check{margin-top:1px}
+  .g-main{flex:1;min-width:0;padding-top:2px}
+  /* the name gets the whole width and may wrap; status and note sit on the line below */
+  .g-title{line-height:1.3;overflow-wrap:anywhere}
+  .g-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px}
+  .g-meta:empty{display:none}
+  .g-meta .tag{margin:0}
+  .g-note{font-size:12.5px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .g-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding-top:2px}
+  .g-icons{display:flex;gap:6px}
+  .g-icons:empty{display:none}
+  .g-icons .receipt-btn,.g-icons .wrap-btn{width:30px;height:30px;border-radius:9px}
   .g-price{font-variant-numeric:tabular-nums;white-space:nowrap}
   .gift.idea .g-title{color:var(--muted)}
   .gift.idea .g-price{color:var(--muted)}
-  .tag{display:inline-block;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--rose);background:var(--rose-soft);padding:1px 6px;border-radius:6px;margin-right:6px;vertical-align:1px}
+  .tag{display:inline-block;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--rose-deep);background:var(--rose-soft);padding:1px 6px;border-radius:6px;margin-right:6px;vertical-align:1px}
   .receipt-btn{
     flex:none;width:32px;height:32px;border-radius:10px;border:0;background:var(--sage-soft);color:var(--sage);
     display:grid;place-items:center;cursor:pointer;padding:0;
   }
   .receipt-btn svg{width:16px;height:16px}
   .wrap-btn{
-    flex:none;width:32px;height:32px;border-radius:10px;border:1.5px dashed #d9bfb9;background:transparent;color:#c9a5a1;
+    flex:none;width:32px;height:32px;border-radius:10px;border:1.5px dashed var(--rose-line);background:transparent;color:var(--rose-2);
     display:grid;place-items:center;cursor:pointer;padding:0;
   }
   .wrap-btn svg{width:17px;height:17px}
-  .wrap-btn.on{border:0;background:var(--rose);color:#fff}
-  .tag.ok{color:#5f7052;background:var(--sage-soft)}
+  .wrap-btn.on{border:0;background:var(--rose);color:var(--on-accent)}
+  .tag.ok{color:var(--sage-deep);background:var(--sage-soft)}
   .filters{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px 2px;scrollbar-width:none}
   .filters::-webkit-scrollbar{display:none}
   .filters button{
-    flex:none;border:1px solid var(--line);background:rgba(255,255,255,.6);color:var(--muted);border-radius:20px;
+    flex:none;border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:20px;
     padding:7px 13px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap
   }
   .filters button b{font-weight:600;margin-left:3px}
-  .filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .filters button.on{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
   .none-match{text-align:center;color:var(--muted);padding:30px 10px}
   .person.empty-p{margin-bottom:8px;border-radius:16px}
   .person.empty-p .p-head{padding:9px 12px 9px 14px}
   .person.empty-p .avatar{width:30px;height:30px;font-size:15px;opacity:.75}
   .person.empty-p .p-name{font-size:17px}
   .person.empty-p .p-name small{display:none}
-  .plus{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #ecd2cf;background:#fff;color:var(--rose);
+  .plus{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--rose-line);background:var(--field);color:var(--rose);
     font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
   .add-inline{
     display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:var(--rose);
@@ -135,22 +194,22 @@
   .fab{
     position:fixed;right:max(18px,calc(50% - 302px));bottom:calc(env(safe-area-inset-bottom) + 20px);
     height:56px;padding:0 22px 0 18px;border-radius:28px;border:0;
-    background:var(--rose);color:#fff;font:inherit;font-size:16px;font-weight:600;
+    background:var(--rose);color:var(--on-accent);font:inherit;font-size:16px;font-weight:600;
     display:flex;align-items:center;gap:8px;cursor:pointer;
-    box-shadow:0 6px 18px rgba(150,80,85,.35),0 2px 4px rgba(150,80,85,.2);
+    box-shadow:0 6px 18px rgba(var(--fab-shadow),.35),0 2px 4px rgba(var(--fab-shadow),.2);
   }
   .fab svg{width:20px;height:20px}
 
   footer{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:26px}
   .ghost{
-    border:1px solid var(--line);background:rgba(255,255,255,.5);color:var(--muted);border-radius:12px;
+    border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:12px;
     padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;
   }
   .foot-note{text-align:center;font-size:11.5px;color:var(--muted);margin-top:12px;opacity:.85}
 
   /* dialogs */
   dialog{
-    border:0;padding:0;border-radius:24px;background:#fffdf9;color:var(--ink);
+    border:0;padding:0;border-radius:24px;background:var(--sheet);color:var(--ink);
     width:min(560px,calc(100vw - 20px));max-height:calc(100vh - 30px);
     box-shadow:0 20px 60px rgba(60,40,30,.25);
   }
@@ -165,13 +224,13 @@
   label.f>span{display:block;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 5px 2px}
   input[type=text],input[type=search],input[type=number],input[inputmode]{
     width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);
-    background:#fff;color:var(--ink);outline:none;
+    background:var(--field);color:var(--ink);outline:none;
   }
-  input:focus{border-color:#d9bfb9;box-shadow:0 0 0 3px var(--rose-soft)}
+  input:focus{border-color:var(--rose-line);box-shadow:0 0 0 3px var(--rose-soft)}
   .hint{font-size:12px;color:var(--muted);margin:5px 2px 0;min-height:16px}
   .hint.ok{color:var(--sage)}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+  .chip{border:1px solid var(--line);background:var(--field);border-radius:20px;padding:5px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
   div.f{margin-bottom:16px}
   .f>label>span{display:block;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 5px 2px}
   .who-bar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--muted);margin:8px 2px 0;min-height:18px}
@@ -180,46 +239,56 @@
   .who-bar button{border:0;background:none;padding:0 0 0 10px;font:inherit;font-size:13px;color:var(--rose);cursor:pointer}
   .chip.new{border-style:dashed;color:var(--rose)}
   .chip.on::before{content:'✓ '}
-  .chip.on{background:var(--rose-soft);border-color:#e3c4c0;color:#8d4c52}
-  .seg{display:grid;grid-template-columns:repeat(3,1fr);background:#f1ebe3;border-radius:14px;padding:4px;margin-bottom:14px}
+  .chip.on{background:var(--rose-soft);border-color:var(--rose-line);color:var(--rose-deep)}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--seg);border-radius:14px;padding:4px;margin-bottom:14px}
   .seg button{border:0;background:transparent;font:inherit;font-size:15px;padding:9px;border-radius:11px;color:var(--muted);cursor:pointer}
-  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .seg button.on{background:var(--field);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
   .photo-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .photo-row .ghost{color:var(--ink);display:inline-flex;gap:6px;align-items:center;padding:10px 14px;font-size:14px}
   .photo-row svg{width:16px;height:16px}
   .thumb{position:relative;margin-top:10px;display:none}
   .thumb.on{display:inline-block}
   .thumb img{max-height:130px;max-width:100%;border-radius:12px;display:block;border:1px solid var(--line)}
-  .thumb button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;font-size:14px}
+  .thumb button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--ink);color:var(--on-ink);cursor:pointer;font-size:14px}
   .actions{display:flex;gap:10px;margin-top:18px}
-  .primary{flex:1;border:0;background:var(--rose);color:#fff;font:inherit;font-size:17px;font-weight:600;padding:14px;border-radius:16px;cursor:pointer}
-  .danger{border:1px solid #ecd2cf;background:#fff;color:#a4545b;font:inherit;font-size:15px;padding:14px 16px;border-radius:16px;cursor:pointer}
+  .primary{flex:1;border:0;background:var(--rose);color:var(--on-accent);font:inherit;font-size:17px;font-weight:600;padding:14px;border-radius:16px;cursor:pointer}
+  .danger{border:1px solid #ecd2cf;background:var(--field);color:#a4545b;font:inherit;font-size:15px;padding:14px 16px;border-radius:16px;cursor:pointer}
   #viewer{background:#1e1a18;width:auto;max-width:96vw;border-radius:16px}
   #viewer img{display:block;max-width:96vw;max-height:86vh}
   #viewer .x{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.85)}
   @media (max-width:600px){#viewer{margin:auto;border-radius:16px}}
   .sync-pill{
-    display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1px solid var(--line);background:rgba(255,255,255,.55);
+    display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1px solid var(--line);background:var(--soft);
     color:var(--muted);border-radius:20px;padding:3px 11px;font:inherit;font-size:12px;cursor:pointer;
   }
-  .sync-pill i{width:7px;height:7px;border-radius:50%;background:#cbbfb2;display:inline-block}
+  .sync-pill i{width:7px;height:7px;border-radius:50%;background:var(--check-line);display:inline-block}
   .sync-pill.ok i{background:var(--sage)}
   .sync-pill.busy i,.sync-pill.pending i{background:var(--gold)}
   .sync-pill.busy i{animation:pulse 1s infinite alternate}
   .sync-pill.err{color:#a4545b;border-color:#ecd2cf}
   .sync-pill.err i{background:var(--rose)}
   @keyframes pulse{to{opacity:.3}}
-  .sync-box{background:#f6f1ea;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+  .sync-box{background:var(--box);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px}
   .sync-box b{font-weight:600}
   .sync-box.err{background:var(--rose-soft);color:#8d4c52}
   .small{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .themes button{border:2px solid var(--line);background:var(--field);border-radius:16px;padding:12px 6px 10px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+  .themes button.on{border-color:var(--ink)}
+  .themes i{display:block;height:34px;border-radius:10px;margin-bottom:8px}
   .toast{
     position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%) translateY(20px);
-    background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;
+    background:var(--ink);color:var(--on-ink);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;
     max-width:90vw;text-align:center;
   }
   .toast.on{opacity:1;transform:translateX(-50%)}
   .hidden{display:none!important}
+  .p-head{-webkit-touch-callout:none;-webkit-user-select:none}
+  .order-hint{text-align:center;font-size:12.5px;color:var(--muted);margin:4px 20px 0}
+  .person.lifting{transition:box-shadow .2s, transform .2s;transform:scale(.98)}
+  .person.dragging{position:relative;z-index:20;box-shadow:0 18px 40px rgba(0,0,0,.18), 0 0 0 2px var(--rose-line);transition:box-shadow .2s;will-change:transform}
+  body.reordering{overflow-anchor:none}
+  body.reordering .person:not(.dragging){transition:transform .18s}
 </style>
 </head>
 <body>
@@ -227,6 +296,8 @@
   <header>
     <svg class="garland" id="garland" viewBox="0 0 340 54" aria-hidden="true"></svg>
     <h1>Seznam</h1>
+    <div class="years" id="years"><button type="button" data-d="-1" aria-label="Předchozí rok">‹</button><span id="yearLabel"></span><button type="button" data-d="1" aria-label="Další rok">›</button></div>
+    <div class="past-note hidden" id="pastNote"></div>
     <div class="sub" id="subtitle"></div>
     <button class="sync-pill" id="syncPill" type="button"><i></i><span>Synchronizace vypnutá</span></button>
   </header>
@@ -234,12 +305,14 @@
   <section class="summary" id="summary"></section>
   <nav class="filters" id="filters"></nav>
   <main id="list"></main>
+  <p class="order-hint hidden" id="orderHint">Pořadí změníš tak, že jméno podržíš a přetáhneš jinam.</p>
 
   <footer>
     <button class="ghost" id="btnPerson">+ Přidat osobu</button>
     <button class="ghost" id="btnExport">Uložit zálohu</button>
     <button class="ghost" id="btnImport">Obnovit ze zálohy</button>
     <button class="ghost" id="btnSync">Synchronizace</button>
+    <button class="ghost" id="btnTheme">Vzhled</button>
   </footer>
   <p class="foot-note" id="footNote">Vše se ukládá jen v tomto zařízení a prohlížeči. Zálohu si občas stáhni.</p>
 </div>
@@ -301,6 +374,19 @@
       <button type="submit" class="primary">Uložit</button>
     </div>
   </form>
+</dialog>
+
+<!-- theme dialog -->
+<dialog id="themeDlg">
+  <div class="sheet">
+    <h3><span>Vzhled</span><button type="button" class="x" data-close>×</button></h3>
+    <div class="themes" id="themes">
+      <button type="button" data-t="ruzova"><i style="background:linear-gradient(135deg,#f3e2df,#b7767c 55%,#7f8f72)"></i>Růžová</button>
+      <button type="button" data-t="zelena"><i style="background:linear-gradient(135deg,#e2eadd,#4e6e4d 55%,#9c7f52)"></i>Zelená</button>
+      <button type="button" data-t="cerna"><i style="background:linear-gradient(135deg,#3a3830,#19181a 55%,#c9a66b)"></i>Černá</button>
+    </div>
+    <p class="small" style="margin:14px 2px 0">Vzhled platí jen v tomhle zařízení, seznam se nemění. Ikonu na ploše v novém vzhledu dostaneš, když aplikaci na plochu přidáš znovu.</p>
+  </div>
 </dialog>
 
 <!-- sync dialog -->
@@ -391,7 +477,15 @@
   }
   const initials = name => name.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
   const personColor = p => COLORS[state.people.indexOf(p) % COLORS.length];
-  const giftsOf = pid => state.gifts.filter(g => g.personId === pid);
+  /* hand-made order: p.o is the position, p.ou when it was set; people without one keep their old place at the end */
+  const ordered = list => list.map((p, i) => [p, p.o ?? 1e6 + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  /* every gift belongs to a year; older gifts without one get the year they were written down */
+  const THIS_YEAR = new Date().getFullYear();
+  const yearOf = g => g.year || new Date(g.created || g.u || Date.now()).getFullYear();
+  let year = THIS_YEAR;
+  const yearGifts = (y = year) => state.gifts.filter(g => yearOf(g) === y);
+  const allYears = () => [...new Set([THIS_YEAR, ...state.gifts.map(yearOf)])].sort((a, b) => a - b);
+  const giftsOf = (pid, y = year) => state.gifts.filter(g => g.personId === pid && yearOf(g) === y);
   const sum = (arr, f) => arr.reduce((a, x) => a + (f(x) || 0), 0);
   let toastT;
   function toast(msg) {
@@ -403,17 +497,17 @@
   /* ---------- garland ---------- */
   (function drawGarland() {
     const svg = $('#garland');
-    let out = '<path d="M8 10 Q170 70 332 10" fill="none" stroke="#8f9d82" stroke-width="1.3" stroke-linecap="round"/>';
+    let out = '<path d="M8 10 Q170 70 332 10" fill="none" style="stroke:var(--g-line)" stroke-width="1.3" stroke-linecap="round"/>';
     const pt = t => [8 + 324 * t, 10 + 120 * t * (1 - t)];
     for (let i = 1; i < 18; i++) {
       const t = i / 18, [x, y] = pt(t);
       const slope = Math.atan2(120 * (1 - 2 * t), 324) * 180 / Math.PI;
       const side = i % 2 ? -1 : 1;
-      out += `<ellipse cx="${x}" cy="${y + side * 5}" rx="7" ry="2.8" fill="${i % 3 ? '#9aa98c' : '#7f8f72'}" opacity=".85" transform="rotate(${slope + side * 35} ${x} ${y + side * 5})"/>`;
-      if (i % 3 === 0) out += `<circle cx="${x + 3}" cy="${y + 2}" r="2.6" fill="#c2777d"/><circle cx="${x - 2}" cy="${y + 4}" r="2" fill="#d08f94"/>`;
+      out += `<ellipse cx="${x}" cy="${y + side * 5}" rx="7" ry="2.8" style="fill:var(${i % 3 ? '--g-leaf' : '--g-leaf2'})" opacity=".85" transform="rotate(${slope + side * 35} ${x} ${y + side * 5})"/>`;
+      if (i % 3 === 0) out += `<circle cx="${x + 3}" cy="${y + 2}" r="2.6" style="fill:var(--g-berry)"/><circle cx="${x - 2}" cy="${y + 4}" r="2" style="fill:var(--g-berry2)"/>`;
     }
     const [mx, my] = pt(.5);
-    out += `<g transform="translate(${mx} ${my + 6})"><path d="M0 0c-8-8-16-2-10 3 3 2 6 0 10-3zm0 0c8-8 16-2 10 3-3 2-6 0-10-3z" fill="#c98d92"/><path d="M0 0l-6 14M0 0l6 14" stroke="#b7767c" stroke-width="2" stroke-linecap="round"/><circle r="2.6" fill="#b7767c"/></g>`;
+    out += `<g transform="translate(${mx} ${my + 6})"><path d="M0 0c-8-8-16-2-10 3 3 2 6 0 10-3zm0 0c8-8 16-2 10 3-3 2-6 0-10-3z" style="fill:var(--g-bow)"/><path d="M0 0l-6 14M0 0l6 14" style="stroke:var(--g-bow2)" stroke-width="2" stroke-linecap="round"/><circle r="2.6" style="fill:var(--g-bow2)"/></g>`;
     svg.innerHTML = out;
   })();
 
@@ -435,8 +529,16 @@
   });
 
   function render() {
-    const bought = state.gifts.filter(g => g.bought);
-    const ideas = state.gifts.filter(g => !g.bought);
+    if (document.body.classList.contains('reordering')) return; // redrawn when the drag ends
+    const yg = yearGifts();
+    const ys = allYears();
+    $('#yearLabel').textContent = year;
+    $('#years').querySelector('[data-d="-1"]').disabled = !ys.some(y => y < year);
+    $('#years').querySelector('[data-d="1"]').disabled = !ys.some(y => y > year);
+    $('#pastNote').classList.toggle('hidden', year === THIS_YEAR);
+    $('#pastNote').textContent = year < THIS_YEAR ? `Prohlížíš rok ${year} · letošní seznam je pod šipkou ›` : '';
+    const bought = yg.filter(g => g.bought);
+    const ideas = yg.filter(g => !g.bought);
     const spent = sum(bought, g => g.price);
     const planned = sum(ideas, g => g.price);
     const budgeted = state.people.filter(p => p.budget > 0);
@@ -444,12 +546,12 @@
     const budgetSpent = sum(bought.filter(g => budgeted.some(p => p.id === g.personId)), g => g.price);
 
     const wrapped = bought.filter(g => g.wrapped).length;
-    $('#subtitle').textContent = state.gifts.length
+    $('#subtitle').textContent = yg.length
       ? `${bought.length} ${plural(bought.length, 'koupený', 'koupené', 'koupených')} · ${wrapped} ${plural(wrapped, 'zabalený', 'zabalené', 'zabalených')} · ${ideas.length} ${plural(ideas.length, 'nápad', 'nápady', 'nápadů')}`
       : 'co, komu a za kolik';
 
     let s = `<div><div class="label">Zatím utraceno</div><div class="big">${money(spent)}</div></div>
-      <div class="side">${planned ? `ještě v plánu<b>${money(planned)}</b>` : `celkem dárků<b>${state.gifts.length}</b>`}</div>`;
+      <div class="side">${planned ? `ještě v plánu<b>${money(planned)}</b>` : `celkem dárků<b>${yg.length}</b>`}</div>`;
     if (budget > 0) {
       const pct = Math.min(100, budgetSpent / budget * 100);
       const left = budget - budgetSpent;
@@ -459,12 +561,13 @@
     $('#summary').innerHTML = s;
 
     const fDef = FILTERS.find(f => f[0] === filter) || FILTERS[0];
-    $('#filters').classList.toggle('hidden', !state.gifts.length);
+    $('#filters').classList.toggle('hidden', !yg.length);
     $('#filters').innerHTML = FILTERS.map(([k, label, fn]) => {
-      const n = state.gifts.filter(fn).length;
+      const n = yg.filter(fn).length;
       return `<button type="button" data-f="${k}" class="${k === fDef[0] ? 'on' : ''}">${label}${k === 'all' ? '' : `<b>${n}</b>`}</button>`;
     }).join('');
 
+    $('#orderHint').classList.add('hidden');
     if (!state.people.length) {
       $('#list').innerHTML = `<div class="empty">
         <svg class="gift-art" viewBox="0 0 120 120"><circle cx="60" cy="62" r="52" fill="#fff" opacity=".6"/>
@@ -476,11 +579,12 @@
       return;
     }
 
-    const people = fDef[0] === 'all' ? state.people : state.people.filter(p => giftsOf(p.id).some(fDef[2]));
+    const people = ordered(fDef[0] === 'all' ? state.people : state.people.filter(p => giftsOf(p.id).some(fDef[2])));
     if (!people.length) {
       $('#list').innerHTML = `<div class="none-match">${{ towrap: 'Nic nečeká na zabalení 🎉', wrapped: 'Zatím nic zabaleného.', ideas: 'Žádné nápady – všechno koupeno.' }[fDef[0]]}</div>`;
       return;
     }
+    $('#orderHint').classList.toggle('hidden', fDef[0] !== 'all' || people.length < 2);
     $('#list').innerHTML = people.map(p => {
       const all = giftsOf(p.id);
       const gs = all.filter(fDef[2]);
@@ -491,6 +595,7 @@
       if (all.length) sub.push(`${all.length} ${plural(all.length, 'položka', 'položky', 'položek')}`);
       if (pBought.length) sub.push(pWrapped === pBought.length ? 'vše zabaleno' : `zabaleno ${pWrapped} z ${pBought.length}`);
       if (pPlan) sub.push(`v plánu ${money(pPlan)}`);
+      const last = giftsOf(p.id, year - 1).filter(g => g.bought).map(g => g.title);
       let barHtml = '';
       if (p.budget > 0) {
         const left = p.budget - pSpent;
@@ -499,7 +604,7 @@
       return `<section class="person${all.length ? '' : ' empty-p'}" data-pid="${p.id}">
         <div class="p-head" data-act="person">
           <div class="avatar" style="background:${personColor(p)}">${esc(initials(p.name))}</div>
-          <div class="p-name">${esc(p.name)}<small>${sub.join(' · ') || 'zatím nic'}</small></div>
+          <div class="p-name">${esc(p.name)}<small>${sub.join(' · ') || 'zatím nic'}</small>${last.length ? `<span class="last">${year - 1}: ${esc(last.join(', '))}</span>` : ''}</div>
           ${all.length || p.budget > 0 ? `<div class="p-sum">${money(pSpent)}${p.budget > 0 ? `<small>z ${money(p.budget)}</small>` : ''}</div>` : ''}
           <button class="plus" data-act="add" aria-label="Přidat dárek pro ${esc(p.name)}">+</button>
         </div>
@@ -508,18 +613,139 @@
           <li class="gift ${g.bought ? 'bought' : 'idea'}" data-gid="${g.id}" data-act="edit">
             <button class="check" data-act="toggle" aria-label="Koupeno">${ICON_CHECK}</button>
             <div class="g-main">
-              <div class="g-title">${!g.bought ? '<span class="tag">nápad</span>' : g.wrapped ? '<span class="tag ok">zabaleno</span>' : ''}${esc(g.title)}</div>
-              ${g.note ? `<div class="g-note">${esc(g.note)}</div>` : ''}
+              <div class="g-title">${esc(g.title)}</div>
+              <div class="g-meta">${!g.bought ? '<span class="tag">nápad</span>' : g.wrapped ? '<span class="tag ok">zabaleno</span>' : ''}${g.note ? `<span class="g-note">${esc(g.note)}</span>` : ''}</div>
             </div>
-            ${g.photoId ? `<button class="receipt-btn" data-act="photo" aria-label="Účtenka">${ICON_RECEIPT}</button>` : ''}
-            ${g.bought ? `<button class="wrap-btn${g.wrapped ? ' on' : ''}" data-act="wrap" aria-label="Zabaleno">${ICON_BOX}</button>` : ''}
-            <div class="g-price">${g.price ? money(g.price) : '–'}</div>
+            <div class="g-side">
+              <div class="g-price">${g.price ? money(g.price) : '–'}</div>
+              <div class="g-icons">${g.photoId ? `<button class="receipt-btn" data-act="photo" aria-label="Účtenka">${ICON_RECEIPT}</button>` : ''}${g.bought ? `<button class="wrap-btn${g.wrapped ? ' on' : ''}" data-act="wrap" aria-label="Zabaleno">${ICON_BOX}</button>` : ''}</div>
+            </div>
           </li>`).join('')}</ul>` : ''}
       </section>`;
     }).join('');
   }
 
+  $('#years').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    const ys = allYears(), d = +b.dataset.d;
+    const next = d < 0 ? ys.filter(y => y < year).pop() : ys.find(y => y > year);
+    if (next) { year = next; filter = 'all'; render(); }
+  });
+
+  /* ---------- theme ---------- */
+  const THEME_META = { ruzova: ['#f4ede3', 'icon-180.png'], zelena: ['#eef0e8', 'icon-zelena-180.png'], cerna: ['#19181a', 'icon-cerna-180.png'] };
+  function applyTheme(t) {
+    if (!THEME_META[t]) t = 'ruzova';
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('seznam.theme', t); } catch {}
+    document.querySelector('meta[name="theme-color"]').content = THEME_META[t][0];
+    $('#touchIcon').href = THEME_META[t][1];
+    $('#favIcon').href = THEME_META[t][1];
+    $('#themes').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  }
+  applyTheme(document.documentElement.dataset.theme);
+  $('#btnTheme').onclick = () => $('#themeDlg').showModal();
+  $('#themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyTheme(b.dataset.t); });
+
   /* ---------- list interactions ---------- */
+  /* ---------- hold a name and drag it to change the order ---------- */
+  (() => {
+    const list = $('#list');
+    let hold = null, drag = null, swallowClick = false;
+    const pointY = e => (e.touches ? e.touches[0] : e).clientY;
+    const pointX = e => (e.touches ? e.touches[0] : e).clientX;
+
+    function begin(e) {
+      if (drag || hold) return;
+      if (e.type === 'mousedown' && e.button !== 0) return;
+      const head = e.target.closest('.p-head');
+      if (!head || e.target.closest('.plus')) return;
+      const sec = head.closest('.person');
+      const x0 = pointX(e), y0 = pointY(e);
+      hold = { sec, x0, y0, y: y0, timer: setTimeout(() => lift(), 420) };
+      sec.classList.add('lifting');
+    }
+    function cancelHold() {
+      if (!hold) return;
+      clearTimeout(hold.timer); hold.sec.classList.remove('lifting'); hold = null;
+    }
+    function lift() {
+      const { sec, y } = hold; hold = null;
+      sec.classList.remove('lifting');
+      if (filter !== 'all') { toast('Pořadí jde měnit v pohledu „Vše“.'); return; }
+      if (list.querySelectorAll('.person').length < 2) return;
+      const r = sec.getBoundingClientRect();
+      drag = { sec, y, grab: y - r.top, raf: 0 };
+      sec.classList.add('dragging'); document.body.classList.add('reordering');
+      try { navigator.vibrate && navigator.vibrate(15); } catch {}
+      place(); loop();
+    }
+    function place() {
+      const { sec } = drag;
+      sec.style.transform = '';
+      let moved = true;
+      while (moved) {
+        moved = false;
+        const prev = sec.previousElementSibling, next = sec.nextElementSibling;
+        const top = drag.y - drag.grab;
+        if (prev && prev.classList.contains('person')) {
+          const pr = prev.getBoundingClientRect();
+          if (top < pr.top + pr.height / 2) { list.insertBefore(sec, prev); moved = true; continue; }
+        }
+        if (next && next.classList.contains('person')) {
+          const nr = next.getBoundingClientRect(), h = sec.getBoundingClientRect().height;
+          if (top + h > nr.top + nr.height / 2) { list.insertBefore(next, sec); moved = true; }
+        }
+      }
+      const r = sec.getBoundingClientRect();
+      sec.style.transform = `translateY(${drag.y - drag.grab - r.top}px)`;
+    }
+    function loop() {
+      if (!drag) return;
+      const edge = 90, h = innerHeight;
+      let v = 0;
+      if (drag.y < edge) v = -Math.ceil((edge - drag.y) / 6);
+      else if (drag.y > h - edge) v = Math.ceil((drag.y - (h - edge)) / 6);
+      if (v) { scrollBy(0, v); place(); }
+      drag.raf = requestAnimationFrame(loop);
+    }
+    function move(e) {
+      if (hold) {
+        hold.y = pointY(e);
+        if (Math.abs(pointY(e) - hold.y0) > 8 || Math.abs(pointX(e) - hold.x0) > 8) cancelHold();
+        return;
+      }
+      if (!drag) return;
+      if (e.cancelable) e.preventDefault();
+      drag.y = pointY(e); place();
+    }
+    function end() {
+      cancelHold();
+      if (!drag) return;
+      const { sec } = drag;
+      cancelAnimationFrame(drag.raf);
+      sec.style.transform = ''; sec.classList.remove('dragging'); document.body.classList.remove('reordering');
+      drag = null; swallowClick = true; setTimeout(() => { swallowClick = false; }, 400);
+      const ids = [...list.querySelectorAll('.person')].map(s => s.dataset.pid);
+      const rest = ordered(state.people).filter(p => !ids.includes(p.id)).map(p => p.id);
+      const now = Date.now(); let changed = false;
+      [...ids, ...rest].forEach((id, i) => {
+        const p = state.people.find(x => x.id === id);
+        if (p && p.o !== i) { p.o = i; p.ou = now; changed = true; }
+      });
+      if (changed) { save(); toast('Pořadí uloženo'); }
+      render();
+    }
+    list.addEventListener('touchstart', begin, { passive: true });
+    list.addEventListener('mousedown', begin);
+    document.addEventListener('touchmove', move, { passive: false });
+    document.addEventListener('mousemove', move);
+    document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
+    document.addEventListener('mouseup', end);
+    list.addEventListener('contextmenu', e => { if (hold || drag) e.preventDefault(); });
+    list.addEventListener('click', e => { if (swallowClick) { e.stopPropagation(); e.preventDefault(); swallowClick = false; } }, true);
+  })();
+
   $('#list').addEventListener('click', e => {
     const el = e.target.closest('[data-act]'); if (!el) return;
     const sec = el.closest('.person'); const pid = sec && sec.dataset.pid;
@@ -568,7 +794,7 @@
   function renderWhoChips() {
     const typed = $('#fWho').value.trim(), q = norm(typed);
     const exact = state.people.some(p => p.name.toLowerCase() === typed.toLowerCase());
-    const list = !q ? state.people : state.people.filter(p => norm(p.name).includes(q));
+    const list = ordered(!q ? state.people : state.people.filter(p => norm(p.name).includes(q)));
     const extra = chosen.filter(n => !state.people.some(p => p.name.toLowerCase() === n.toLowerCase()));
     $('#whoChips').innerHTML =
       extra.map(n => `<button type="button" class="chip on" data-name="${esc(n)}">${esc(n)}</button>`).join('') +
@@ -707,7 +933,7 @@
     }
     const people = chosen.map(findOrCreatePerson);
     for (const person of people) {
-      const g = touch({ id: uid(), created: Date.now(), personId: person.id, ...fields });
+      const g = touch({ id: uid(), created: Date.now(), year, personId: person.id, ...fields });
       if (photoId) g.photoId = photoId;
       state.gifts.push(g);
     }
@@ -749,8 +975,8 @@
   });
   $('#personDelete').onclick = async () => {
     const p = editingP; if (!p) return;
-    const gs = giftsOf(p.id);
-    if (!confirm(gs.length ? `Smazat ${p.name} i ${gs.length} ${plural(gs.length, 'položku', 'položky', 'položek')}?` : `Smazat ${p.name}?`)) return;
+    const gs = state.gifts.filter(g => g.personId === p.id);
+    if (!confirm(gs.length ? `Smazat ${p.name} i ${gs.length} ${plural(gs.length, 'položku', 'položky', 'položek')} (ze všech let)?` : `Smazat ${p.name}?`)) return;
     gs.forEach(g => bury(g.id)); bury(p.id);
     state.gifts = state.gifts.filter(g => g.personId !== p.id);
     for (const g of gs) await dropPhoto(g.photoId);
@@ -830,7 +1056,7 @@
         body: body ? JSON.stringify(body) : undefined,
       });
     } catch { throw new SyncError('Bez internetu – odešle se, až budeš online.', 'offline'); }
-    if (r.status === 401) throw new SyncError('Klíč neplatí (možná vypršel). Vlož nový v Synchronizaci.', 'auth');
+    if (r.status === 401) throw new SyncError('Klíč vypršel nebo neplatí. Na GitHubu ho obnov (Regenerate token) a vlož nový sem.', 'auth');
     if (r.status === 403 && r.headers.get('x-ratelimit-remaining') === '0') throw new SyncError('GitHub teď odmítá – zkusím to za chvíli.', 'temp');
     if (r.status === 403) throw new SyncError('Klíč nemá oprávnění zapisovat do repozitáře.', 'auth');
     return r;
@@ -849,6 +1075,10 @@
     const deleted = { ...(remote.deleted || {}) };
     for (const [k, v] of Object.entries(local.deleted || {})) deleted[k] = Math.max(v, deleted[k] || 0);
     let people = mergeList(local.people || [], remote.people || [], deleted);
+    const ord = new Map();
+    for (const p of [...(local.people || []), ...(remote.people || [])])
+      if (p.ou && !(ord.get(p.id)?.ou >= p.ou)) ord.set(p.id, { o: p.o, ou: p.ou });
+    people = people.map(p => { const x = ord.get(p.id); return x && x.ou !== p.ou ? { ...p, o: x.o, ou: x.ou } : p; });
     let gifts = mergeList(local.gifts || [], remote.gifts || [], deleted);
     // same name added on two devices -> keep one person, move the gifts over
     const byName = new Map();
