@@ -59,14 +59,13 @@
   }
   /* zelená varianta – stejně jemná */
   :root[data-theme="zelena"]{
-    --bg:#eef0e8; --paper:rgba(254,254,250,.86); --ink:#2e342b; --muted:#7c8475; --line:#dde2d4;
-    --rose:#4e6e4d; --rose-soft:#e2eadd; --rose-2:#779473; --rose-line:#c6d5c0; --rose-deep:#385237;
-    --sage:#9c7f52; --sage-soft:#efe7d7; --sage-2:#b9a079; --sage-deep:#735d3a; --gold:#b0904f;
-    --glow-a:rgba(165,190,145,.30); --glow-b:rgba(205,185,140,.20);
-    --fab-shadow:50,80,50; --seg:#e8ebe1; --box:#f0f2ea; --sheet:#fdfdf9; --check-line:#c1c7b6; --last:#939a89;
-    --g-line:#768c6c; --g-leaf:#8ea383; --g-leaf2:#5f7a58; --g-berry:#a9564e; --g-berry2:#c47c70; --g-bow:#779473; --g-bow2:#4e6e4d;
-    --shadow:0 1px 2px rgba(45,60,40,.05),0 8px 24px rgba(45,60,40,.08);
-
+    --bg:#e8efe4; --paper:rgba(255,255,251,.9); --ink:#1f3229; --muted:#677b6d; --line:#d2dfd0;
+    --rose:#2f6b4f; --rose-soft:#dbeadf; --rose-2:#4d8a68; --rose-line:#b1cfba; --rose-deep:#1e4b37;
+    --sage:#b8893a; --sage-soft:#f3e7cf; --sage-2:#d1a85c; --sage-deep:#87611f; --gold:#c49a45;
+    --glow-a:rgba(70,150,105,.32); --glow-b:rgba(220,180,95,.26);
+    --fab-shadow:25,85,55; --seg:#dde8da; --box:#ecf3e9; --sheet:#fbfdf9; --check-line:#a6bdab; --last:#7c9183;
+    --g-line:#557a5f; --g-leaf:#4c8a5c; --g-leaf2:#2f6b4f; --g-berry:#c2463a; --g-berry2:#de7a62; --g-bow:#c99d45; --g-bow2:#a5792a;
+    --shadow:0 1px 2px rgba(30,70,45,.06),0 10px 26px rgba(30,70,45,.10);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
@@ -181,6 +180,92 @@
   .filters button b{font-weight:600;margin-left:3px}
   .filters button.on{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
   .none-match{text-align:center;color:var(--muted);padding:30px 10px}
+  .countdown{font-size:13px;color:var(--rose-deep);margin-top:4px;letter-spacing:.2px}
+  .occs{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px 4px;scrollbar-width:none}
+  .occs::-webkit-scrollbar{display:none}
+  .occs button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .occs button.on{background:var(--rose-soft);border-color:var(--rose-line);color:var(--rose-deep);font-weight:600}
+  .occs button.add{border-style:dashed;background:transparent}
+  .occs .edit{opacity:.6;margin-left:4px;font-size:12px}
+  .when{display:block;font-family:var(--sans);font-size:12px;color:var(--rose-deep);margin-top:1px}
+  .when.soon{font-weight:600}
+  .wishes-note{display:block;font-family:var(--sans);font-size:12px;color:var(--last)}
+  .use-btn{flex:none;border:1px solid var(--rose-line);background:var(--field);color:var(--rose);border-radius:9px;font:inherit;font-size:12.5px;padding:5px 9px;cursor:pointer}
+  .gift.wish .check{display:none}
+  .occ-field select,#fOcc{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);-webkit-appearance:none;appearance:none}
+  input[type=date]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);min-height:46px;-webkit-appearance:none;appearance:none}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .two input[type=date]{min-width:0;max-width:100%}
+  .guide{background:var(--box);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+  .guide summary{cursor:pointer;color:var(--rose-deep);font-weight:600}
+  .guide ol{margin:10px 0 2px;padding-left:20px}
+  .guide li{margin-bottom:8px;line-height:1.4}
+  .guide a{color:var(--rose-deep)}
+  .repo-pick{margin:-4px 0 12px}
+  .occs button.cal{background:transparent}
+  .cal-nav{display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--serif);font-size:20px;margin-bottom:8px}
+  .cal-nav button{border:0;background:var(--soft);width:34px;height:34px;border-radius:50%;font-size:20px;color:var(--rose);cursor:pointer}
+  #calTitle{min-width:150px;text-align:center}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:6px}
+  .cal-grid .wd{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);text-align:center;padding:2px 0 4px}
+  .cal-grid button{position:relative;height:44px;border:0;border-radius:12px;background:transparent;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;padding:0}
+  .cal-grid button.out{color:var(--muted);opacity:.45}
+  .cal-grid button.today{background:var(--rose-soft);color:var(--rose-deep);font-weight:700}
+  .cal-grid button.sel{box-shadow:inset 0 0 0 2px var(--rose)}
+  .cal-grid button.has{font-weight:600}
+  .cal-grid .dots{position:absolute;left:0;right:0;bottom:1px;display:flex;justify-content:center;gap:2px;font-size:9px;line-height:1}
+  .cal-list{display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow:auto;padding-bottom:4px}
+  .cal-item{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:0;background:var(--box);
+    border-radius:14px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;width:100%}
+  .cal-item .ic{font-size:22px;text-align:center}
+  .cal-item b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cal-item small{display:block;color:var(--muted);font-size:12.5px}
+  .cal-item .st{font-size:12.5px;white-space:nowrap;text-align:right}
+  .cal-item .st.none{color:var(--rose-deep);font-weight:600}
+  .cal-item .st.ok{color:var(--sage-deep)}
+  .cal-empty{color:var(--muted);text-align:center;padding:14px 0;font-size:14px}
+  .stat-years{margin-bottom:10px;display:flex;justify-content:center;align-items:center}
+  .st-big{display:flex;justify-content:space-between;align-items:flex-end;background:var(--box);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+  .st-big b{font-family:var(--serif);font-weight:400;font-size:30px;display:block}
+  .st-big small{color:var(--muted);font-size:12.5px}
+  .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .st-grid div{background:var(--box);border-radius:14px;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+  .st-grid b{display:block;color:var(--ink);font-size:16px;margin-top:2px;overflow-wrap:anywhere}
+  .st-h{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:14px 2px 6px}
+  .st-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;margin-bottom:8px;font-size:14px}
+  .st-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .st-row em{font-style:normal;font-variant-numeric:tabular-nums}
+  .st-row i{grid-column:1 / -1;height:6px;border-radius:3px;background:var(--seg);overflow:hidden;display:block}
+  .st-row i u{display:block;height:100%;background:var(--rose);border-radius:3px}
+  .st-row.sage i u{background:var(--sage)}
+  .st-up{color:var(--rose-deep)} .st-down{color:var(--sage-deep)}
+  .tools{margin-bottom:10px}
+  .search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--card-border);box-shadow:var(--shadow);
+    border-radius:14px;padding:0 6px 0 12px;margin-bottom:10px}
+  .search svg{width:18px;height:18px;color:var(--muted);flex:none}
+  .search input[type=search]{flex:1;min-width:0;width:auto;border:0;border-radius:0;background:transparent;box-shadow:none;font:inherit;font-size:16px;color:var(--ink);padding:11px 0;margin:0;outline:none;-webkit-appearance:none;appearance:none}
+  .search:focus-within{border-color:var(--rose-line);box-shadow:0 0 0 3px var(--rose-soft)}
+  .search input::-webkit-search-cancel-button{display:none}
+  .search button{border:0;background:var(--soft);color:var(--muted);width:26px;height:26px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;flex:none}
+  .tool-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .view-seg{display:inline-flex;background:var(--seg);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .view-seg button{border:0;background:none;font:inherit;font-size:13px;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
+  .view-seg button.on{background:var(--sheet);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  :root[data-theme="cerna"] .view-seg button.on{background:#3b383d}
+  .fold-all{border:0;background:none;font:inherit;font-size:13px;color:var(--rose-deep);cursor:pointer;padding:6px 2px}
+  .tag.wait{color:#8a6420;background:rgba(214,168,80,.2)}
+  :root[data-theme="cerna"] .tag.wait{color:#e0bf7a}
+  .deliver-btn{flex:none;width:30px;height:30px;border-radius:9px;border:1.5px dashed rgba(190,140,60,.7);background:transparent;color:#b08030;
+    display:grid;place-items:center;cursor:pointer;padding:0}
+  .deliver-btn svg{width:18px;height:18px}
+  .gift.ordered .check{background:transparent;border-color:#c9a05a}
+  .gift.ordered .check svg{opacity:1;stroke:#c9a05a}
+  .group .avatar{display:grid;place-items:center}
+  .group .avatar svg{width:20px;height:20px}
+  .g-who{display:flex;align-items:center;gap:8px}
+  .g-who i{width:10px;height:10px;border-radius:50%;flex:none}
+  .seg.four{grid-template-columns:repeat(4,1fr)}
+  .seg.four button{font-size:13.5px;padding:9px 2px}
   .person.empty-p{margin-bottom:8px;border-radius:16px}
   .person.empty-p .p-head{padding:9px 12px 9px 14px}
   .person.empty-p .avatar{width:30px;height:30px;font-size:15px;opacity:.75}
@@ -229,7 +314,7 @@
   .x{border:0;background:var(--line);width:32px;height:32px;border-radius:50%;font-size:18px;line-height:1;color:var(--muted);cursor:pointer}
   label.f{display:block;margin-bottom:12px}
   label.f>span{display:block;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 5px 2px}
-  input[type=text],input[type=search],input[type=number],input[inputmode]{
+  input[type=text],input[type=search],input[type=number],input[type=password],input[inputmode]{
     width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);
     background:var(--field);color:var(--ink);outline:none;
   }
@@ -314,10 +399,20 @@
     <div class="years" id="years"><button type="button" data-d="-1" aria-label="Předchozí rok">‹</button><span id="yearLabel"></span><button type="button" data-d="1" aria-label="Další rok">›</button></div>
     <div class="past-note hidden" id="pastNote"></div>
     <div class="sub" id="subtitle"></div>
+    <div class="countdown hidden" id="countdown"></div>
     <button class="sync-pill" id="syncPill" type="button"><i></i><span>Synchronizace vypnutá</span></button>
   </header>
 
+  <nav class="occs" id="occs"></nav>
   <section class="summary" id="summary"></section>
+  <div class="tools hidden" id="tools">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="q" type="search" placeholder="Hledat dárek nebo jméno" autocomplete="off" enterkeyhint="search"><button type="button" id="qClear" class="hidden" aria-label="Smazat hledání">×</button></label>
+    <div class="tool-row">
+      <div class="view-seg" id="viewSeg"><button type="button" data-v="people" class="on">Podle lidí</button><button type="button" data-v="gifts">Podle dárků</button></div>
+      <button type="button" class="fold-all" id="foldAll">Sbalit vše</button>
+    </div>
+  </div>
   <nav class="filters" id="filters"></nav>
   <main id="list"></main>
   <p class="order-hint hidden" id="orderHint">Pořadí změníš tak, že jméno podržíš a přetáhneš jinam.</p>
@@ -327,12 +422,13 @@
     <button class="ghost" id="btnExport">Uložit zálohu</button>
     <button class="ghost" id="btnImport">Obnovit ze zálohy</button>
     <button class="ghost" id="btnSync">Synchronizace</button>
+    <button class="ghost" id="btnStats">Statistiky</button>
   </footer>
   <p class="foot-note" id="footNote">Vše se ukládá jen v tomto zařízení a prohlížeči. Zálohu si občas stáhni.</p>
   <div class="theme-switch" id="themes" role="radiogroup" aria-label="Vzhled">
     <span class="knob" aria-hidden="true"></span>
     <button type="button" role="radio" data-t="ruzova"><i style="background:linear-gradient(135deg,#f3e2df,#b7767c)"></i>Růžová</button>
-    <button type="button" role="radio" data-t="zelena"><i style="background:linear-gradient(135deg,#e2eadd,#4e6e4d)"></i>Zelená</button>
+    <button type="button" role="radio" data-t="zelena"><i style="background:linear-gradient(135deg,#dbeadf,#2f6b4f 60%,#c49a45)"></i>Zelená</button>
     <button type="button" role="radio" data-t="cerna"><i style="background:linear-gradient(135deg,#3a3830,#19181a 60%,#c9a66b)"></i>Černá</button>
   </div>
 </div>
@@ -343,8 +439,10 @@
 <dialog id="giftDlg">
   <form class="sheet" id="giftForm" method="dialog" autocomplete="off">
     <h3><span id="giftDlgTitle">Nový dárek</span><button type="button" class="x" data-close>×</button></h3>
-    <div class="seg" id="statusSeg">
+    <label class="f occ-field"><span>Příležitost</span><select id="fOcc"></select></label>
+    <div class="seg four" id="statusSeg">
       <button type="button" data-v="idea">Nápad</button>
+      <button type="button" data-v="ordered">Objednáno</button>
       <button type="button" data-v="bought" class="on">Koupeno</button>
       <button type="button" data-v="wrapped">Zabaleno</button>
     </div>
@@ -389,6 +487,11 @@
       <input type="text" id="pBudget" inputmode="decimal" placeholder="Např. 1500">
       <div class="hint">Ukáže se, kolik zbývá.</div>
     </label>
+    <div class="two">
+      <label class="f"><span>🎂 Narozeniny</span><input type="date" id="pBd"></label>
+      <label class="f"><span>🌸 Svátek</span><input type="date" id="pNd"></label>
+    </div>
+    <div class="hint" style="margin-top:-6px;margin-bottom:12px">Nepovinné. U narozenin stačí den a měsíc, s rokem ukáže i věk.</div>
     <div class="actions">
       <button type="button" class="danger hidden" id="personDelete">Smazat</button>
       <button type="submit" class="primary">Uložit</button>
@@ -398,12 +501,56 @@
 
 <!-- theme dialog -->
 
+<!-- occasion dialog -->
+<dialog id="eventDlg">
+  <form class="sheet" id="eventForm" method="dialog" autocomplete="off">
+    <h3><span id="eventDlgTitle">Nová příležitost</span><button type="button" class="x" data-close>×</button></h3>
+    <label class="f"><span>Název</span><input type="text" id="eName" placeholder="Např. Výročí, Den matek, Svatba Lucky" required></label>
+    <label class="f"><span>Datum</span><input type="date" id="eDate">
+      <div class="hint">Opakuje se každý rok. Nepovinné – bez data se nebude odpočítávat.</div></label>
+    <div class="f"><label><span>Ikonka</span></label><div class="chips" id="eIcons"></div></div>
+    <div class="actions">
+      <button type="button" class="danger hidden" id="eventDelete">Smazat</button>
+      <button type="submit" class="primary">Uložit</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- calendar (read only) -->
+<dialog id="calDlg">
+  <div class="sheet">
+    <h3><span>Kalendář</span><button type="button" class="x" data-close>×</button></h3>
+    <div class="cal-nav"><button type="button" data-m="-1" aria-label="Předchozí měsíc">‹</button><span id="calTitle"></span><button type="button" data-m="1" aria-label="Další měsíc">›</button></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="st-h" id="calListTitle">Nejbližší</div>
+    <div class="cal-list" id="calList"></div>
+  </div>
+</dialog>
+
+<!-- statistics -->
+<dialog id="statsDlg">
+  <div class="sheet">
+    <h3><span>Statistiky</span><button type="button" class="x" data-close>×</button></h3>
+    <div class="years stat-years" id="statYears"><button type="button" data-d="-1" aria-label="Předchozí rok">‹</button><span id="statYear"></span><button type="button" data-d="1" aria-label="Další rok">›</button></div>
+    <div id="statsBody"></div>
+  </div>
+</dialog>
+
 <!-- sync dialog -->
 <dialog id="syncDlg">
   <form class="sheet" id="syncForm" method="dialog" autocomplete="off">
     <h3><span>Synchronizace</span><button type="button" class="x" data-close>×</button></h3>
     <div class="sync-box" id="syncInfo"></div>
     <div id="syncSetup">
+      <details class="guide" id="syncGuide">
+        <summary>Průvodce nastavením – krok za krokem</summary>
+        <ol>
+          <li><b>Účet na GitHubu.</b> Pokud ho nemáš, <a href="https://github.com/signup" target="_blank" rel="noopener">založ si ho zdarma</a>.</li>
+          <li><b>Soukromé úložiště.</b> <a href="https://github.com/new?name=seznam-data&visibility=private&description=Data+aplikace+Seznam" target="_blank" rel="noopener">Otevři zakládání</a>, nech název <i>seznam-data</i>, zvol <b>Private</b> a dej <b>Create repository</b>.</li>
+          <li><b>Klíč.</b> <a href="https://github.com/settings/personal-access-tokens/new?name=seznam&description=Aplikace+Seznam&expires_in=366&contents=write" target="_blank" rel="noopener">Otevři vytváření klíče</a>. U <i>Repository access</i> vyber <b>Only select repositories</b> → svoje úložiště. U <i>Permissions</i> musí být <b>Contents: Read and write</b>. Pak <b>Generate token</b> a klíč zkopíruj.</li>
+          <li><b>Vlož klíč sem dolů.</b> Úložiště se najde samo – a dej <b>Připojit</b>.</li>
+        </ol>
+      </details>
       <label class="f"><span>Soukromý repozitář</span>
         <input type="text" id="sRepo" autocapitalize="off" autocorrect="off" spellcheck="false">
       </label>
@@ -411,6 +558,7 @@
         <input type="password" id="sToken" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
         <div class="hint">Klíč se uloží jen v tomto zařízení.</div>
       </label>
+      <div class="chips repo-pick hidden" id="repoPick"></div>
     </div>
     <div class="actions">
       <button type="button" class="danger hidden" id="syncOff">Odpojit</button>
@@ -431,10 +579,11 @@
   const COLORS = ['#b7767c','#7f8f72','#c4a26a','#8c7a9b','#6f939a','#c08867','#9a8478'];
 
   /* ---------- storage ---------- */
-  const blank = () => ({ people: [], gifts: [] });
+  const blank = () => ({ people: [], gifts: [], events: [] });
   let state;
   try { state = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch { state = blank(); }
   state.deleted = state.deleted || {};
+  state.events = state.events || [];
   const saveLocal = () => {
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch { toast('Nepodařilo se uložit – málo místa?'); }
@@ -484,6 +633,7 @@
     s.replace(/([+\-]?)(\d+(?:\.\d+)?)/g, (_, sign, num) => { total += (sign === '-' ? -1 : 1) * parseFloat(num); });
     return { value: Math.round(total * 100) / 100, valid: true, expr: /\d[+\-]/.test(s) };
   }
+  const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const initials = name => name.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
   const personColor = p => COLORS[state.people.indexOf(p) % COLORS.length];
   /* hand-made order: p.o is the position, p.ou when it was set; people without one keep their old place at the end */
@@ -495,9 +645,43 @@
   const THIS_YEAR = new Date().getFullYear();
   const yearOf = g => g.year || new Date(g.created || g.u || Date.now()).getFullYear();
   let year = THIS_YEAR;
-  const yearGifts = (y = year) => state.gifts.filter(g => yearOf(g) === y);
-  const allYears = () => [...new Set([THIS_YEAR, ...state.gifts.map(yearOf)])].sort((a, b) => a - b);
-  const giftsOf = (pid, y = year) => state.gifts.filter(g => g.personId === pid && yearOf(g) === y);
+
+  /* recurring dates are kept as "MM-DD" (a birthday may carry its year: "YYYY-MM-DD") */
+  const mmdd = d => (d || '').slice(-5);
+  function daysTo(d) {
+    if (!d) return 1e9;
+    const [m, day] = mmdd(d).split('-').map(Number);
+    const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let t = new Date(now.getFullYear(), m - 1, day);
+    if (t < today) t = new Date(now.getFullYear() + 1, m - 1, day);
+    return Math.round((t - today) / 864e5);
+  }
+  const fmtDate = d => { const [m, day] = mmdd(d).split('-').map(Number); return `${day}. ${m}.`; };
+  const inDays = n => n === 0 ? 'dnes!' : n === 1 ? 'zítra' : `za ${n} ${plural(n, 'den', 'dny', 'dní')}`;
+  const nextYearOf = d => { const [m, day] = mmdd(d).split('-').map(Number), now = new Date();
+    return new Date(now.getFullYear(), m - 1, day) < new Date(now.getFullYear(), now.getMonth(), now.getDate()) ? now.getFullYear() + 1 : now.getFullYear(); };
+  /* occasions: Christmas, birthdays, name days, own ones (state.events) and a wish list without a date.
+     A gift without `occ` is a Christmas gift, so older lists stay as they were. */
+  const OCC_BASE = [
+    { id: 'xmas', name: 'Vánoce', icon: '🎄', garland: 'xmas', date: '12-24' },
+    { id: 'bday', name: 'Narozeniny', icon: '🎂', garland: 'bday', field: 'bd' },
+    { id: 'nd', name: 'Svátky', icon: '🌸', garland: 'nd', field: 'nd' },
+  ];
+  const WISH = { id: 'wish', name: 'Přání', icon: '💡', garland: 'wish' };
+  const occList = () => [...OCC_BASE,
+    ...state.events.map(e => ({ id: 'e:' + e.id, name: e.name, icon: e.icon || '✨', garland: 'party', date: e.date, ev: e }))
+      .sort((a, b) => daysTo(a.date) - daysTo(b.date)),
+    WISH];
+  const occById = id => occList().find(o => o.id === id);
+  let occ = (() => { try { return localStorage.getItem('seznam.occ') || 'xmas'; } catch { return 'xmas'; } })();
+  if (!occById(occ)) occ = 'xmas';
+  const occOf = g => g.wish ? 'wish' : g.occ || 'xmas';
+  const isWish = () => occ === 'wish';
+  const inView = (g, y = year) => occOf(g) === occ && (isWish() || yearOf(g) === y);
+  const yearGifts = (y = year) => state.gifts.filter(g => inView(g, y));
+  const allYears = () => [...new Set([THIS_YEAR, ...state.gifts.filter(g => !g.wish && occOf(g) === occ).map(yearOf)])].sort((a, b) => a - b);
+  const giftsOf = (pid, y = year) => state.gifts.filter(g => g.personId === pid && inView(g, y));
+  const wishesOf = pid => state.gifts.filter(g => g.personId === pid && g.wish);
   const sum = (arr, f) => arr.reduce((a, x) => a + (f(x) || 0), 0);
   let toastT;
   function toast(msg) {
@@ -506,22 +690,62 @@
   }
   const plural = (n, a, b, c) => n === 1 ? a : (n >= 2 && n <= 4 ? b : c);
 
-  /* ---------- garland ---------- */
-  (function drawGarland() {
+  /* ---------- garland: changes with the occasion ---------- */
+  function drawGarland(kind) {
     const svg = $('#garland');
     let out = '<path d="M8 10 Q170 70 332 10" fill="none" style="stroke:var(--g-line)" stroke-width="1.3" stroke-linecap="round"/>';
     const pt = t => [8 + 324 * t, 10 + 120 * t * (1 - t)];
-    for (let i = 1; i < 18; i++) {
-      const t = i / 18, [x, y] = pt(t);
-      const slope = Math.atan2(120 * (1 - 2 * t), 324) * 180 / Math.PI;
-      const side = i % 2 ? -1 : 1;
-      out += `<ellipse cx="${x}" cy="${y + side * 5}" rx="7" ry="2.8" style="fill:var(${i % 3 ? '--g-leaf' : '--g-leaf2'})" opacity=".85" transform="rotate(${slope + side * 35} ${x} ${y + side * 5})"/>`;
-      if (i % 3 === 0) out += `<circle cx="${x + 3}" cy="${y + 2}" r="2.6" style="fill:var(--g-berry)"/><circle cx="${x - 2}" cy="${y + 4}" r="2" style="fill:var(--g-berry2)"/>`;
-    }
+    const slopeAt = t => Math.atan2(120 * (1 - 2 * t), 324) * 180 / Math.PI;
+    const C = ['--g-berry', '--g-leaf', '--g-bow', '--g-leaf2', '--g-berry2'];
     const [mx, my] = pt(.5);
-    out += `<g transform="translate(${mx} ${my + 6})"><path d="M0 0c-8-8-16-2-10 3 3 2 6 0 10-3zm0 0c8-8 16-2 10 3-3 2-6 0-10-3z" style="fill:var(--g-bow)"/><path d="M0 0l-6 14M0 0l6 14" style="stroke:var(--g-bow2)" stroke-width="2" stroke-linecap="round"/><circle r="2.6" style="fill:var(--g-bow2)"/></g>`;
+    const star = (x, y, r, fill) => {
+      let d = '';
+      for (let k = 0; k < 10; k++) { const a = Math.PI / 5 * k - Math.PI / 2, rr = k % 2 ? r * .45 : r; d += (k ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(1) + ' ' + (y + rr * Math.sin(a)).toFixed(1); }
+      return `<path d="${d}Z" style="fill:var(${fill})"/>`;
+    };
+    const flower = (x, y, r, petal, mid) => {
+      let f = '';
+      for (let k = 0; k < 5; k++) { const a = Math.PI * 2 / 5 * k; f += `<circle cx="${(x + r * Math.cos(a)).toFixed(1)}" cy="${(y + r * Math.sin(a)).toFixed(1)}" r="${(r * .75).toFixed(1)}" style="fill:var(${petal})"/>`; }
+      return f + `<circle cx="${x}" cy="${y}" r="${(r * .6).toFixed(1)}" style="fill:var(${mid})"/>`;
+    };
+    if (kind === 'bday') {
+      for (let i = 1; i < 14; i++) {
+        const t = i / 14, [x, y] = pt(t), sl = slopeAt(t);
+        out += `<path d="M${x - 7} ${y}L${x + 7} ${y}L${x} ${y + 12}Z" style="fill:var(${C[i % 4]})" opacity=".9" transform="rotate(${sl} ${x} ${y})"/>`;
+      }
+      out += `<path d="M${mx} ${my}q-4-8-8-15M${mx} ${my}q3-7 8-12" fill="none" style="stroke:var(--g-line)" stroke-width="1"/>`
+        + `<ellipse cx="${mx - 8}" cy="${my - 22}" rx="6.5" ry="8" style="fill:var(--g-berry)"/><ellipse cx="${mx + 8}" cy="${my - 19}" rx="6" ry="7.5" style="fill:var(--g-bow)"/>`;
+    } else if (kind === 'nd') {
+      for (let i = 1; i < 18; i++) {
+        const t = i / 18, [x, y] = pt(t), side = i % 2 ? -1 : 1;
+        if (i % 3 === 0) out += flower(x, y + 2, 3, i % 6 ? '--g-berry' : '--g-bow', '--g-bow2');
+        else out += `<ellipse cx="${x}" cy="${y + side * 5}" rx="6" ry="2.4" style="fill:var(${i % 2 ? '--g-leaf' : '--g-leaf2'})" opacity=".85" transform="rotate(${slopeAt(t) + side * 35} ${x} ${y + side * 5})"/>`;
+      }
+      out += flower(mx, my + 5, 5, '--g-berry', '--g-bow');
+    } else if (kind === 'party') {
+      for (let i = 1; i < 16; i++) {
+        const t = i / 16, [x, y] = pt(t);
+        out += `<path d="M${x} ${y}v4" style="stroke:var(--g-line)" stroke-width="1"/><circle cx="${x}" cy="${y + 7.5}" r="3.4" style="fill:var(${C[i % 5]})"/>`;
+      }
+      out += star(mx, my + 8, 8, '--g-bow');
+    } else if (kind === 'wish') {
+      for (let i = 1; i < 12; i++) {
+        const t = i / 12, [x, y] = pt(t);
+        out += star(x, y + (i % 2 ? 5 : -2), i % 3 ? 3.2 : 4.5, i % 2 ? '--g-bow' : '--g-berry');
+      }
+      out += star(mx, my + 7, 9, '--g-bow');
+    } else {
+      for (let i = 1; i < 18; i++) {
+        const t = i / 18, [x, y] = pt(t);
+        const side = i % 2 ? -1 : 1;
+        out += `<ellipse cx="${x}" cy="${y + side * 5}" rx="7" ry="2.8" style="fill:var(${i % 3 ? '--g-leaf' : '--g-leaf2'})" opacity=".85" transform="rotate(${slopeAt(t) + side * 35} ${x} ${y + side * 5})"/>`;
+        if (i % 3 === 0) out += `<circle cx="${x + 3}" cy="${y + 2}" r="2.6" style="fill:var(--g-berry)"/><circle cx="${x - 2}" cy="${y + 4}" r="2" style="fill:var(--g-berry2)"/>`;
+      }
+      out += `<g transform="translate(${mx} ${my + 6})"><path d="M0 0c-8-8-16-2-10 3 3 2 6 0 10-3zm0 0c8-8 16-2 10 3-3 2-6 0-10-3z" style="fill:var(--g-bow)"/><path d="M0 0l-6 14M0 0l6 14" style="stroke:var(--g-bow2)" stroke-width="2" stroke-linecap="round"/><circle r="2.6" style="fill:var(--g-bow2)"/></g>`;
+    }
     svg.innerHTML = out;
-  })();
+    svg.dataset.kind = kind;
+  }
 
   /* ---------- render ---------- */
   const ICON_CHEV = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
@@ -529,13 +753,16 @@
   const ICON_RECEIPT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3" stroke-linecap="round"/></svg>';
 
   const ICON_BOX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="1.5"/><rect x="3" y="7" width="18" height="4" rx="1"/><path d="M12 7v13M12 7c-2-4-6-3.5-5-1 .6 1.3 3 1 5 1zm0 0c2-4 6-3.5 5-1-.6 1.3-3 1-5 1z"/></svg>';
+  const ICON_TRUCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>';
+  const ICON_GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="1.5"/><rect x="3" y="7" width="18" height="4" rx="1"/><path d="M12 7v13M12 7c-2-4-6-3.5-5-1 .6 1.3 3 1 5 1zm0 0c2-4 6-3.5 5-1-.6 1.3-3 1-5 1z"/></svg>';
   const FILTERS = [
     ['all', 'Vše', () => true],
-    ['towrap', 'K zabalení', g => g.bought && !g.wrapped],
+    ['towrap', 'K zabalení', g => g.bought && !g.wrapped && !g.ordered],
+    ['ordered', 'Objednané', g => g.bought && g.ordered && !g.wrapped],
     ['wrapped', 'Zabalené', g => g.bought && g.wrapped],
     ['ideas', 'Nápady', g => !g.bought],
   ];
-  let filter = 'all';
+  let filter = 'all', query = '', view = (() => { try { return localStorage.getItem('seznam.view') || 'people'; } catch { return 'people'; } })();
   $('#filters').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     filter = b.dataset.f; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -543,12 +770,17 @@
 
   function render() {
     if (document.body.classList.contains('reordering')) return; // redrawn when the drag ends
+    const O = occById(occ) || OCC_BASE[0];
+    if ($('#garland').dataset.kind !== O.garland) drawGarland(O.garland);
+    $('#occs').innerHTML = occList().map(o => `<button type="button" data-o="${esc(o.id)}" class="${o.id === occ ? 'on' : ''}">${o.icon} ${esc(o.name)}${o.ev && o.id === occ ? '<span class="edit">✎</span>' : ''}</button>`).join('')
+      + '<button type="button" class="add" data-o="+">+ Příležitost</button><button type="button" class="cal" data-o="cal">📅 Kalendář</button>';
+    $('#years').classList.toggle('hidden', isWish());
     const yg = yearGifts();
     const ys = allYears();
     $('#yearLabel').textContent = year;
     $('#years').querySelector('[data-d="-1"]').disabled = !ys.some(y => y < year);
     $('#years').querySelector('[data-d="1"]').disabled = !ys.some(y => y > year);
-    $('#pastNote').classList.toggle('hidden', year === THIS_YEAR);
+    $('#pastNote').classList.toggle('hidden', year === THIS_YEAR || isWish());
     $('#pastNote').textContent = year < THIS_YEAR ? `Prohlížíš rok ${year} · letošní seznam je pod šipkou ›` : '';
     const bought = yg.filter(g => g.bought);
     const ideas = yg.filter(g => !g.bought);
@@ -559,13 +791,22 @@
     const budgetSpent = sum(bought.filter(g => budgeted.some(p => p.id === g.personId)), g => g.price);
 
     const wrapped = bought.filter(g => g.wrapped).length;
-    $('#subtitle').textContent = yg.length
-      ? `${bought.length} ${plural(bought.length, 'koupený', 'koupené', 'koupených')} · ${wrapped} ${plural(wrapped, 'zabalený', 'zabalené', 'zabalených')} · ${ideas.length} ${plural(ideas.length, 'nápad', 'nápady', 'nápadů')}`
+    const waiting = bought.filter(g => g.ordered && !g.wrapped).length;
+    $('#subtitle').textContent = isWish()
+      ? (yg.length ? `${yg.length} ${plural(yg.length, 'přání', 'přání', 'přání')} · ${new Set(yg.map(g => g.personId)).size} ${plural(new Set(yg.map(g => g.personId)).size, 'člověk', 'lidi', 'lidí')}` : 'co by komu udělalo radost')
+      : yg.length
+      ? `${bought.length} ${plural(bought.length, 'koupený', 'koupené', 'koupených')}${waiting ? ` · ${waiting} ${plural(waiting, 'objednaný', 'objednané', 'objednaných')}` : ''} · ${wrapped} ${plural(wrapped, 'zabalený', 'zabalené', 'zabalených')} · ${ideas.length} ${plural(ideas.length, 'nápad', 'nápady', 'nápadů')}`
       : 'co, komu a za kolik';
+    const cd = countdownText();
+    $('#countdown').classList.toggle('hidden', !cd || (year !== THIS_YEAR && !isWish()));
+    $('#countdown').textContent = cd;
 
-    let s = `<div><div class="label">Zatím utraceno</div><div class="big">${money(spent)}</div></div>
+    let s = isWish()
+      ? `<div><div class="label">Seznam přání</div><div class="big">${yg.length}</div></div>
+      <div class="side">odhad<b>${money(sum(yg, g => g.price))}</b></div>`
+      : `<div><div class="label">Zatím utraceno</div><div class="big">${money(spent)}</div></div>
       <div class="side">${planned ? `ještě v plánu<b>${money(planned)}</b>` : `celkem dárků<b>${yg.length}</b>`}</div>`;
-    if (budget > 0) {
+    if (budget > 0 && !isWish()) {
       const pct = Math.min(100, budgetSpent / budget * 100);
       const left = budget - budgetSpent;
       s += `<div class="bar${left < 0 ? ' over' : ''}"><i style="width:${pct}%"></i></div>
@@ -574,9 +815,12 @@
     $('#summary').innerHTML = s;
 
     const fDef = FILTERS.find(f => f[0] === filter) || FILTERS[0];
-    $('#filters').classList.toggle('hidden', !yg.length);
+    $('#filters').classList.toggle('hidden', !yg.length || isWish());
+    $('#tools').classList.toggle('hidden', !yg.length && !query);
+    $('#viewSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
     $('#filters').innerHTML = FILTERS.map(([k, label, fn]) => {
       const n = yg.filter(fn).length;
+      if (k === 'ordered' && !n && fDef[0] !== k) return '';
       return `<button type="button" data-f="${k}" class="${k === fDef[0] ? 'on' : ''}">${label}${k === 'all' ? '' : `<b>${n}</b>`}</button>`;
     }).join('');
 
@@ -592,52 +836,305 @@
       return;
     }
 
-    const people = ordered(fDef[0] === 'all' ? state.people : state.people.filter(p => giftsOf(p.id).some(fDef[2])));
-    if (!people.length) {
-      $('#list').innerHTML = `<div class="none-match">${{ towrap: 'Nic nečeká na zabalení 🎉', wrapped: 'Zatím nic zabaleného.', ideas: 'Žádné nápady – všechno koupeno.' }[fDef[0]]}</div>`;
-      return;
-    }
-    $('#orderHint').classList.toggle('hidden', fDef[0] !== 'all' || people.length < 2);
+    const q = norm(query);
+    const nameHit = p => !!q && norm(p.name).includes(q);
+    const giftHit = g => !q || norm(g.title).includes(q) || norm(g.note || '').includes(q);
+    // which of a person's gifts are on screen: the filter, then the search (a matching name shows all of them)
+    const shown = p => giftsOf(p.id).filter(fDef[2]).filter(g => nameHit(p) || giftHit(g));
+    const noneMsg = () => `<div class="none-match">${q ? `Nic nenalezeno pro „${esc(query)}“` : { towrap: 'Nic nečeká na zabalení 🎉', ordered: 'Nic nečeká na doručení 📦', wrapped: 'Zatím nic zabaleného.', ideas: 'Žádné nápady – všechno koupeno.' }[fDef[0]]}</div>`;
+
+    if (view === 'gifts') { renderGroups(fDef, shown); updateFoldAll(); return; }
+
+    let people = ordered(state.people.filter(p => q ? nameHit(p) || shown(p).length : fDef[0] === 'all' || shown(p).length));
+    if (O.field) people = people.map((p, i) => [p, p[O.field] ? daysTo(p[O.field]) : 1e6 + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+    if (!people.length) { $('#list').innerHTML = noneMsg(); updateFoldAll(); return; }
+    $('#orderHint').classList.toggle('hidden', fDef[0] !== 'all' || !!q || people.length < 2 || !!O.field);
     $('#list').innerHTML = people.map(p => {
       const all = giftsOf(p.id);
-      const gs = all.filter(fDef[2]);
+      const gs = shown(p);
       const pSpent = sum(all.filter(g => g.bought), g => g.price);
       const pPlan = sum(all.filter(g => !g.bought), g => g.price);
       const pBought = all.filter(g => g.bought), pWrapped = pBought.filter(g => g.wrapped).length;
       const sub = [];
-      if (all.length) sub.push(`${all.length} ${plural(all.length, 'položka', 'položky', 'položek')}`);
+      if (all.length) sub.push(isWish() ? `${all.length} ${plural(all.length, 'přání', 'přání', 'přání')}` : `${all.length} ${plural(all.length, 'položka', 'položky', 'položek')}`);
       if (pBought.length) sub.push(pWrapped === pBought.length ? 'vše zabaleno' : `zabaleno ${pWrapped} z ${pBought.length}`);
+      const pWait = pBought.filter(g => g.ordered && !g.wrapped).length;
+      if (pWait) sub.push(`${pWait} na cestě`);
       if (pPlan) sub.push(`v plánu ${money(pPlan)}`);
-      const last = giftsOf(p.id, year - 1).filter(g => g.bought).map(g => g.title);
+      const last = isWish() ? [] : giftsOf(p.id, year - 1).filter(g => g.bought).map(g => g.title);
+      let when = '';
+      if (O.field && p[O.field]) {
+        const n = daysTo(p[O.field]), born = O.field === 'bd' && p.bd.length === 10 ? +p.bd.slice(0, 4) : 0;
+        when = `<span class="when${n <= 14 ? ' soon' : ''}">${O.icon} ${fmtDate(p[O.field])} · ${inDays(n)}${born ? ` · ${nextYearOf(p.bd) - born} let` : ''}</span>`;
+      } else if (O.field) when = `<span class="wishes-note">datum doplníš klepnutím na kolečko</span>`;
+      const nW = isWish() ? 0 : wishesOf(p.id).length;
       let barHtml = '';
       if (p.budget > 0) {
         const left = p.budget - pSpent;
         barHtml = `<div class="p-bar"><div class="bar${left < 0 ? ' over' : ''}"><i style="width:${Math.min(100, pSpent / p.budget * 100)}%"></i></div></div>`;
       }
-      return `<section class="person${all.length ? '' : ' empty-p'}${gs.length && collapsed.has(p.id) ? ' collapsed' : ''}" data-pid="${p.id}">
+      return `<section class="person${all.length ? '' : ' empty-p'}${gs.length && !q && collapsed.has(p.id) ? ' collapsed' : ''}" data-pid="${p.id}">
         <div class="p-head" data-act="${gs.length ? 'fold' : 'person'}">
           <div class="avatar" data-act="person" style="background:${personColor(p)}" title="Upravit">${esc(initials(p.name))}</div>
-          <div class="p-name">${esc(p.name)}<small>${gs.length ? `<span class="chev" aria-hidden="true">${ICON_CHEV}</span>` : ''}${sub.join(' · ') || 'zatím nic'}</small>${last.length ? `<span class="last">${year - 1}: ${esc(last.join(', '))}</span>` : ''}</div>
-          ${all.length || p.budget > 0 ? `<div class="p-sum">${money(pSpent)}${p.budget > 0 ? `<small>z ${money(p.budget)}</small>` : ''}</div>` : ''}
+          <div class="p-name">${esc(p.name)}<small>${gs.length ? `<span class="chev" aria-hidden="true">${ICON_CHEV}</span>` : ''}${sub.join(' · ') || (isWish() ? 'zatím žádné přání' : 'zatím nic')}</small>${when}${last.length ? `<span class="last">${year - 1}: ${esc(last.join(', '))}</span>` : ''}${nW ? `<span class="wishes-note">💡 ${nW} ${plural(nW, 'přání', 'přání', 'přání')}</span>` : ''}</div>
+          ${!isWish() && (all.length || p.budget > 0) ? `<div class="p-sum">${money(pSpent)}${p.budget > 0 ? `<small>z ${money(p.budget)}</small>` : ''}</div>` : ''}
           <button class="plus" data-act="add" aria-label="Přidat dárek pro ${esc(p.name)}">+</button>
         </div>
         ${barHtml}
-        ${gs.length ? `<div class="g-wrap"><div class="g-inner"><ul class="gifts">${gs.map(g => `
-          <li class="gift ${g.bought ? 'bought' : 'idea'}" data-gid="${g.id}" data-act="edit">
-            <button class="check" data-act="toggle" aria-label="Koupeno">${ICON_CHECK}</button>
+        ${gs.length ? `<div class="g-wrap"><div class="g-inner"><ul class="gifts">${gs.map(g => giftRow(g, `<div class="g-title">${esc(g.title)}</div>`)).join('')}</ul></div></div>` : ''}
+      </section>`;
+    }).join('');
+    updateFoldAll();
+  }
+
+  /* one gift line; `head` is the gift's name (people view) or the person's name (gifts view) */
+  function giftRow(g, head) {
+    const wait = g.bought && g.ordered && !g.wrapped;
+    if (g.wish) return `
+          <li class="gift idea wish" data-gid="${g.id}" data-act="edit">
+            <button class="check" tabindex="-1" aria-hidden="true"></button>
             <div class="g-main">
-              <div class="g-title">${esc(g.title)}</div>
-              <div class="g-meta">${!g.bought ? '<span class="tag">nápad</span>' : g.wrapped ? '<span class="tag ok">zabaleno</span>' : ''}</div>
+              ${head}
               ${g.note ? `<div class="g-note">${esc(g.note)}</div>` : ''}
             </div>
             <div class="g-side">
               <div class="g-price">${g.price ? money(g.price) : '–'}</div>
-              <div class="g-icons">${g.photoId ? `<button class="receipt-btn" data-act="photo" aria-label="Účtenka">${ICON_RECEIPT}</button>` : ''}${g.bought ? `<button class="wrap-btn${g.wrapped ? ' on' : ''}" data-act="wrap" aria-label="Zabaleno">${ICON_BOX}</button>` : ''}</div>
+              <button class="use-btn" data-act="usewish">Použít →</button>
             </div>
-          </li>`).join('')}</ul></div></div>` : ''}
+          </li>`;
+    return `
+          <li class="gift ${!g.bought ? 'idea' : wait ? 'bought ordered' : 'bought'}" data-gid="${g.id}" data-act="edit">
+            <button class="check" data-act="toggle" aria-label="Koupeno">${ICON_CHECK}</button>
+            <div class="g-main">
+              ${head}
+              <div class="g-meta">${!g.bought ? '<span class="tag">nápad</span>' : g.wrapped ? '<span class="tag ok">zabaleno</span>' : wait ? '<span class="tag wait">objednáno</span>' : ''}</div>
+              ${g.note ? `<div class="g-note">${esc(g.note)}</div>` : ''}
+            </div>
+            <div class="g-side">
+              <div class="g-price">${g.price ? money(g.price) : '–'}</div>
+              <div class="g-icons">${g.photoId ? `<button class="receipt-btn" data-act="photo" aria-label="Účtenka">${ICON_RECEIPT}</button>` : ''}${wait ? `<button class="deliver-btn" data-act="deliver" aria-label="Doručeno">${ICON_TRUCK}</button>` : ''}${g.bought ? `<button class="wrap-btn${g.wrapped ? ' on' : ''}" data-act="wrap" aria-label="Zabaleno">${ICON_BOX}</button>` : ''}</div>
+            </div>
+          </li>`;
+  }
+
+  /* the other way round: one panel per gift, listing everybody who gets it */
+  function renderGroups(fDef, shown) {
+    const q = norm(query), groups = new Map();
+    for (const p of ordered(state.people)) for (const g of shown(p)) {
+      const k = norm(g.title).replace(/\s+/g, ' ');
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push([g, p]);
+    }
+    if (!groups.size) {
+      $('#list').innerHTML = `<div class="none-match">${q ? `Nic nenalezeno pro „${esc(query)}“` : 'Tady zatím nic není.'}</div>`;
+      return;
+    }
+    const list = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[1][0][0].title.localeCompare(b[1][0][0].title, 'cs'));
+    $('#list').innerHTML = list.map(([k, rows], i) => {
+      const gs = rows.map(r => r[0]);
+      const bought = gs.filter(g => g.bought), wr = bought.filter(g => g.wrapped).length, ideas = gs.length - bought.length;
+      const wait = bought.filter(g => g.ordered && !g.wrapped).length;
+      const sub = [`pro ${rows.length} ${plural(rows.length, 'osobu', 'osoby', 'osob')}`];
+      if (bought.length) sub.push(wr === bought.length ? 'vše zabaleno' : `zabaleno ${wr} z ${bought.length}`);
+      if (wait) sub.push(`${wait} na cestě`);
+      if (ideas) sub.push(`${ideas} ${plural(ideas, 'nápad', 'nápady', 'nápadů')}`);
+      const key = 't:' + k;
+      return `<section class="person group${!q && collapsed.has(key) ? ' collapsed' : ''}" data-key="${esc(key)}" data-title="${esc(gs[0].title)}">
+        <div class="p-head" data-act="fold">
+          <div class="avatar" style="background:${COLORS[i % COLORS.length]}">${ICON_GIFT}</div>
+          <div class="p-name">${esc(gs[0].title)}<small><span class="chev" aria-hidden="true">${ICON_CHEV}</span>${sub.join(' · ')}</small></div>
+          <div class="p-sum">${money(sum(bought, g => g.price))}</div>
+          <button class="plus" data-act="addsame" aria-label="Dát ${esc(gs[0].title)} dalším lidem">+</button>
+        </div>
+        <div class="g-wrap"><div class="g-inner"><ul class="gifts">${rows.map(([g, p]) => giftRow(g,
+          `<div class="g-title g-who"><i style="background:${personColor(p)}"></i>${esc(p.name)}</div>`)).join('')}</ul></div></div>
       </section>`;
     }).join('');
   }
+
+  function countdownText() {
+    const O = occById(occ) || OCC_BASE[0];
+    const left = d => `${d === 1 ? 'zbývá' : d < 5 ? 'zbývají' : 'zbývá'} ${d} ${plural(d, 'den', 'dny', 'dní')}`;
+    if (occ === 'xmas') {
+      const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const d = Math.round((new Date(now.getFullYear(), 11, 24) - today) / 864e5);
+      if (d === 0) return 'Dnes je Štědrý den 🎄';
+      if (d < 0) return 'Veselé Vánoce ✨';
+      return `Do Štědrého dne ${left(d)} 🎄`;
+    }
+    if (O.field) {
+      const next = state.people.filter(p => p[O.field]).map(p => [p, daysTo(p[O.field])]).sort((a, b) => a[1] - b[1]);
+      if (!next.length) return `Data doplníš klepnutím na kolečko u jména`;
+      const n = next[0][1], same = next.filter(x => x[1] === n).map(x => x[0].name);
+      return `${O.id === 'bday' ? 'Nejbližší narozeniny' : 'Nejbližší svátek'}: ${same.join(', ')} ${inDays(n)} ${O.icon}`;
+    }
+    if (O.ev) {
+      if (!O.date) return '';
+      const d = daysTo(O.date);
+      return d === 0 ? `Dnes: ${O.name} ${O.icon}` : `${O.name} ${fmtDate(O.date)} · ${left(d)} ${O.icon}`;
+    }
+    return '';
+  }
+
+  /* fold / unfold everything on screen */
+  const foldables = () => [...$('#list').querySelectorAll('.person')].filter(s => s.querySelector('.g-wrap'));
+  const foldKey = s => s.dataset.pid || s.dataset.key;
+  function updateFoldAll() {
+    const f = foldables();
+    $('#foldAll').classList.toggle('hidden', !f.length || !!query);
+    $('#foldAll').textContent = f.length && f.every(s => s.classList.contains('collapsed')) ? 'Rozbalit vše' : 'Sbalit vše';
+  }
+  $('#foldAll').addEventListener('click', () => {
+    const f = foldables(), shut = !f.every(s => s.classList.contains('collapsed'));
+    f.forEach(s => { s.classList.toggle('collapsed', shut); shut ? collapsed.add(foldKey(s)) : collapsed.delete(foldKey(s)); });
+    saveCollapsed(); updateFoldAll();
+  });
+  /* ---------- calendar: a read-only month view of every occasion ---------- */
+  const MONTHS = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+  let calY, calM, calSel = null;
+  // all dated things in one year: { md: 'MM-DD', icon, title, sub, occ, pid }
+  function calEvents(y) {
+    const out = [];
+    for (const p of state.people) {
+      if (p.bd) out.push({ md: mmdd(p.bd), icon: '🎂', title: p.name, sub: 'narozeniny' + (p.bd.length === 10 ? ` · ${y - +p.bd.slice(0, 4)} let` : ''), occ: 'bday', pid: p.id });
+      if (p.nd) out.push({ md: p.nd, icon: '🌸', title: p.name, sub: 'svátek', occ: 'nd', pid: p.id });
+    }
+    out.push({ md: '12-24', icon: '🎄', title: 'Štědrý den', sub: 'Vánoce', occ: 'xmas' });
+    for (const e of state.events) if (e.date) out.push({ md: e.date, icon: e.icon || '✨', title: e.name, sub: 'příležitost', occ: 'e:' + e.id });
+    return out;
+  }
+  // how the gifts for one event stand
+  function calStatus(ev, y) {
+    const gs = state.gifts.filter(g => !g.wish && (g.occ || 'xmas') === ev.occ && yearOf(g) === y && (!ev.pid || g.personId === ev.pid));
+    if (!gs.length) return ['⚠ zatím nic', 'none'];
+    const bought = gs.filter(g => g.bought);
+    if (!bought.length) return [`💡 ${gs.length} ${plural(gs.length, 'nápad', 'nápady', 'nápadů')}`, ''];
+    if (bought.every(g => g.wrapped)) return ['✓ zabaleno', 'ok'];
+    if (bought.some(g => g.ordered && !g.wrapped)) return ['📦 na cestě', ''];
+    return [`🛍 ${bought.length} ${plural(bought.length, 'koupený', 'koupené', 'koupených')}`, ''];
+  }
+  const calItem = (ev, y, when) => {
+    const [st, cls] = calStatus(ev, y);
+    return `<button type="button" class="cal-item" data-occ="${esc(ev.occ)}" data-y="${y}"><span class="ic">${ev.icon}</span>
+      <span><b>${esc(ev.title)}</b><small>${esc(ev.sub)} · ${when}</small></span><span class="st ${cls}">${st}</span></button>`;
+  };
+  function renderCal() {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    $('#calTitle').textContent = `${MONTHS[calM]} ${calY}`;
+    const evs = calEvents(calY), byDay = new Map();
+    evs.forEach(e => { if (!byDay.has(e.md)) byDay.set(e.md, []); byDay.get(e.md).push(e); });
+    const first = new Date(calY, calM, 1), lead = (first.getDay() + 6) % 7, days = new Date(calY, calM + 1, 0).getDate();
+    let h = ['po', 'út', 'st', 'čt', 'pá', 'so', 'ne'].map(d => `<span class="wd">${d}</span>`).join('');
+    const cells = Math.ceil((lead + days) / 7) * 7;
+    for (let i = 0; i < cells; i++) {
+      const d = new Date(calY, calM, i - lead + 1);
+      const md = String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const list = d.getMonth() === calM ? byDay.get(md) || [] : [];
+      const cls = [d.getMonth() !== calM && 'out', +d === +today && 'today', list.length && 'has', calSel === md && d.getMonth() === calM && 'sel'].filter(Boolean).join(' ');
+      h += `<button type="button" class="${cls}" data-md="${d.getMonth() === calM ? md : ''}">${d.getDate()}${list.length ? `<span class="dots">${[...new Set(list.map(e => e.icon))].slice(0, 3).join('')}</span>` : ''}</button>`;
+    }
+    $('#calGrid').innerHTML = h;
+    // the list: a chosen day, otherwise what is coming next (from today, or the month shown)
+    let items;
+    if (calSel) {
+      const [m, d] = calSel.split('-').map(Number);
+      $('#calListTitle').textContent = `${d}. ${m}.`;
+      items = (byDay.get(calSel) || []).map(e => calItem(e, calY, fmtDate(e.md)));
+      if (!items.length) items = ['<div class="cal-empty">Tento den nic není.</div>'];
+    } else {
+      const start = calY === today.getFullYear() && calM === today.getMonth() ? today : new Date(calY, calM, 1);
+      $('#calListTitle').textContent = +start === +today ? 'Nejbližší' : `Od ${['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'][calM]}`;
+      const up = [];
+      for (const y of [start.getFullYear(), start.getFullYear() + 1]) for (const e of calEvents(y)) {
+        const [m, d] = e.md.split('-').map(Number), at = new Date(y, m - 1, d);
+        const n = Math.round((at - start) / 864e5);
+        if (n >= 0 && n < 120) up.push([n, at, e, y]);
+      }
+      up.sort((a, b) => a[0] - b[0]);
+      items = up.slice(0, 12).map(([n, at, e, y]) => calItem(e, y, +start === +today ? `${fmtDate(e.md)} · ${inDays(n)}` : fmtDate(e.md)));
+      if (!items.length) items = ['<div class="cal-empty">Žádné události. Narozeniny a svátky doplníš klepnutím na kolečko u jména.</div>'];
+    }
+    $('#calList').innerHTML = items.join('');
+  }
+  function openCal() {
+    const t = new Date(); calY = t.getFullYear(); calM = t.getMonth(); calSel = null;
+    renderCal(); $('#calDlg').showModal();
+  }
+  $('#calDlg').querySelector('.cal-nav').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    calM += +b.dataset.m; if (calM < 0) { calM = 11; calY--; } if (calM > 11) { calM = 0; calY++; }
+    calSel = null; renderCal();
+  });
+  $('#calGrid').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !b.dataset.md) return;
+    calSel = calSel === b.dataset.md ? null : b.dataset.md; renderCal();
+  });
+  $('#calList').addEventListener('click', e => {
+    const b = e.target.closest('.cal-item'); if (!b) return;
+    if (!occById(b.dataset.occ)) return;
+    occ = b.dataset.occ; try { localStorage.setItem('seznam.occ', occ); } catch {}
+    year = +b.dataset.y; filter = 'all'; query = ''; $('#q').value = ''; $('#qClear').classList.add('hidden');
+    $('#calDlg').close(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  $('#occs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const id = b.dataset.o;
+    if (id === 'cal') return openCal();
+    if (id === '+') return openEvent(null);
+    const o = occById(id); if (!o) return;
+    if (id === occ) { if (o.ev) openEvent(o.ev); return; }
+    occ = id; try { localStorage.setItem('seznam.occ', occ); } catch {}
+    filter = 'all';
+    // jump to the year that has something for this occasion, preferring this one
+    const ys = allYears(); if (!isWish() && !ys.includes(year)) year = THIS_YEAR;
+    render(); $('#occs .on')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  });
+
+  const EV_ICONS = ['✨', '❤️', '💍', '💐', '🎓', '👶', '🐣', '🏡', '🥂', '🎁'];
+  let editingE = null, eIcon = '✨';
+  const toInputDate = (d, y = THIS_YEAR) => !d ? '' : d.length === 10 ? d : `${y}-${d}`;
+  function openEvent(ev) {
+    editingE = ev; eIcon = ev ? ev.icon || '✨' : '✨';
+    $('#eventDlgTitle').textContent = ev ? 'Upravit příležitost' : 'Nová příležitost';
+    $('#eName').value = ev ? ev.name : '';
+    $('#eDate').value = ev ? toInputDate(ev.date) : '';
+    $('#eventDelete').classList.toggle('hidden', !ev);
+    drawIcons();
+    $('#eventDlg').showModal();
+    if (!ev) setTimeout(() => $('#eName').focus(), 50);
+  }
+  function drawIcons() {
+    $('#eIcons').innerHTML = EV_ICONS.map(i => `<button type="button" class="chip${i === eIcon ? ' on' : ''}" data-i="${i}">${i}</button>`).join('');
+  }
+  $('#eIcons').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { eIcon = b.dataset.i; drawIcons(); } });
+  $('#eventForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#eName').value.trim(); if (!name) return;
+    const date = $('#eDate').value ? $('#eDate').value.slice(5) : '';
+    if (editingE) touch(Object.assign(editingE, { name, date, icon: eIcon }));
+    else { const ev = touch({ id: uid(), name, date, icon: eIcon }); state.events.push(ev); occ = 'e:' + ev.id; try { localStorage.setItem('seznam.occ', occ); } catch {} year = THIS_YEAR; }
+    save(); render(); $('#eventDlg').close();
+  });
+  $('#eventDelete').onclick = async () => {
+    const ev = editingE; if (!ev) return;
+    const gs = state.gifts.filter(g => g.occ === 'e:' + ev.id);
+    if (!confirm(gs.length ? `Smazat příležitost ${ev.name} i ${gs.length} ${plural(gs.length, 'dárek', 'dárky', 'dárků')} v ní?` : `Smazat příležitost ${ev.name}?`)) return;
+    gs.forEach(g => bury(g.id)); bury(ev.id);
+    state.gifts = state.gifts.filter(g => g.occ !== 'e:' + ev.id);
+    for (const g of gs) await dropPhoto(g.photoId);
+    state.events = state.events.filter(x => x !== ev);
+    occ = 'xmas'; try { localStorage.setItem('seznam.occ', occ); } catch {}
+    save(); render(); $('#eventDlg').close();
+  };
+
+  $('#viewSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.dataset.v === view) return;
+    view = b.dataset.v; try { localStorage.setItem('seznam.view', view); } catch {}
+    render();
+  });
+  $('#q').addEventListener('input', () => { query = $('#q').value.trim(); $('#qClear').classList.toggle('hidden', !query); render(); });
+  $('#qClear').addEventListener('click', () => { $('#q').value = ''; query = ''; $('#qClear').classList.add('hidden'); render(); $('#q').focus(); });
 
   $('#years').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
@@ -647,7 +1144,7 @@
   });
 
   /* ---------- theme ---------- */
-  const THEME_META = { ruzova: ['#f4ede3', 'icon-180.png'], zelena: ['#eef0e8', 'icon-zelena-180.png'], cerna: ['#19181a', 'icon-cerna-180.png'] };
+  const THEME_META = { ruzova: ['#f4ede3', 'icon-180.png'], zelena: ['#e8efe4', 'icon-zelena-180.png'], cerna: ['#19181a', 'icon-cerna-180.png'] };
   function applyTheme(t) {
     if (!THEME_META[t]) t = 'ruzova';
     document.documentElement.dataset.theme = t;
@@ -677,6 +1174,7 @@
       const head = e.target.closest('.p-head');
       if (!head || e.target.closest('.plus')) return;
       const sec = head.closest('.person');
+      if (sec.classList.contains('group')) return;
       const x0 = pointX(e), y0 = pointY(e);
       hold = { sec, x0, y0, y: y0, timer: setTimeout(() => lift(), 420) };
       sec.classList.add('lifting');
@@ -688,7 +1186,8 @@
     function lift() {
       const { sec, y } = hold; hold = null;
       sec.classList.remove('lifting');
-      if (filter !== 'all') { toast('Pořadí jde měnit v pohledu „Vše“.'); return; }
+      if ((occById(occ) || {}).field) { toast('Tady se řadí podle data. Ruční pořadí změníš třeba ve Vánocích.'); return; }
+      if (filter !== 'all' || query) { toast(query ? 'Pořadí jde měnit, když nic nehledáš.' : 'Pořadí jde měnit v pohledu „Vše“.'); return; }
       if (list.querySelectorAll('.person').length < 2) return;
       const r = sec.getBoundingClientRect();
       drag = { sec, y, grab: y - r.top, raf: 0 };
@@ -767,18 +1266,35 @@
     const sec = el.closest('.person'); const pid = sec && sec.dataset.pid;
     const li = el.closest('.gift'); const g = li && state.gifts.find(x => x.id === li.dataset.gid);
     switch (el.dataset.act) {
-      case 'toggle': e.stopPropagation(); g.bought = !g.bought; if (!g.bought) g.wrapped = false; touch(g); save(); render();
+      case 'toggle': e.stopPropagation(); g.bought = !g.bought; if (!g.bought) { g.wrapped = false; g.ordered = false; } touch(g); save(); render();
         toast(g.bought ? 'Označeno jako koupené' : 'Vráceno mezi nápady'); break;
-      case 'wrap': e.stopPropagation(); g.wrapped = !g.wrapped; g.bought = true; touch(g); save(); render();
+      case 'usewish': {
+        e.stopPropagation();
+        openGift(g);
+        const target = occList().filter(o => o.id !== 'wish' && (o.date || o.field));
+        const soon = target.map(o => [o, o.field ? daysTo(state.people.find(p => p.id === g.personId)?.[o.field]) : daysTo(o.date)]).sort((a, b) => a[1] - b[1])[0];
+        $('#fOcc').value = soon && soon[1] < 1e9 ? soon[0].id : 'xmas'; onOccChange();
+        setStatus('idea');
+        break;
+      }
+      case 'deliver': e.stopPropagation(); g.ordered = false; touch(g); save(); render(); toast('Doručeno 📦'); break;
+      case 'addsame': {
+        e.stopPropagation(); const t = sec.dataset.title;
+        const same = state.gifts.filter(x => norm(x.title) === norm(t) && yearOf(x) === year);
+        openGift(null); $('#fWhat').value = t;
+        const pr = same.find(x => x.price)?.price; if (pr) { $('#fPrice').value = String(pr).replace('.', ','); updatePriceHint(); }
+        break;
+      }
+      case 'wrap': e.stopPropagation(); g.wrapped = !g.wrapped; g.bought = true; if (g.wrapped) g.ordered = false; touch(g); save(); render();
         toast(g.wrapped ? 'Zabaleno 🎁' : 'Označeno jako nezabalené'); break;
       case 'photo': e.stopPropagation(); showPhoto(g.photoId); break;
       case 'edit': openGift(g); break;
       case 'add': e.stopPropagation(); openGift(null, pid); break;
       case 'person': e.stopPropagation(); openPerson(state.people.find(p => p.id === pid)); break;
       case 'fold': {
-        const shut = sec.classList.toggle('collapsed');
-        shut ? collapsed.add(pid) : collapsed.delete(pid); saveCollapsed();
-        el.setAttribute('aria-expanded', !shut); break;
+        const shut = sec.classList.toggle('collapsed'), key = foldKey(sec);
+        shut ? collapsed.add(key) : collapsed.delete(key); saveCollapsed();
+        el.setAttribute('aria-expanded', !shut); updateFoldAll(); break;
       }
     }
   });
@@ -792,6 +1308,16 @@
   let editing = null, pendingPhoto = undefined, status = 'bought';
   const dlg = $('#giftDlg');
 
+  function fillOcc(sel) {
+    $('#fOcc').innerHTML = occList().map(o => `<option value="${esc(o.id)}">${o.icon} ${esc(o.name)}${o.id === 'wish' ? ' (zatím bez příležitosti)' : ''}</option>`).join('');
+    $('#fOcc').value = sel;
+    onOccChange();
+  }
+  function onOccChange() {
+    const w = $('#fOcc').value === 'wish';
+    $('#statusSeg').classList.toggle('hidden', w);
+  }
+  $('#fOcc').addEventListener('change', onOccChange);
   function setStatus(v) {
     status = v;
     $('#statusSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
@@ -802,7 +1328,6 @@
      an edited gift belongs to exactly one person */
   let chosen = [];   // display names
   const multi = () => !editing;
-  const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const isChosen = name => chosen.some(n => n.toLowerCase() === name.toLowerCase());
   function choose(name, on) {
     name = name.trim(); if (!name) return;
@@ -875,7 +1400,8 @@
     $('#fWhat').value = g ? g.title : '';
     $('#fPrice').value = g && g.price ? String(g.price).replace('.', ',') : '';
     $('#fNote').value = g ? g.note || '' : '';
-    setStatus(!g ? 'bought' : !g.bought ? 'idea' : g.wrapped ? 'wrapped' : 'bought');
+    setStatus(!g ? (isWish() ? 'idea' : 'bought') : !g.bought ? 'idea' : g.wrapped ? 'wrapped' : g.ordered ? 'ordered' : 'bought');
+    fillOcc(g ? occOf(g) : occ);
     $('#giftDelete').classList.toggle('hidden', !g);
     renderWhoChips(); updatePriceHint(); setThumb(null);
     dlg.showModal();
@@ -933,7 +1459,15 @@
     if (!what) return $('#fWhat').focus();
     if (!pr.valid) return $('#fPrice').focus();
     const fields = { title: what, price: pr.value, note: $('#fNote').value.trim(),
-      bought: status !== 'idea', wrapped: status === 'wrapped' };
+      bought: status !== 'idea', wrapped: status === 'wrapped', ordered: status === 'ordered' };
+    const oSel = $('#fOcc').value || 'xmas';
+    if (oSel === 'wish') Object.assign(fields, { wish: true, bought: false, wrapped: false, ordered: false });
+    const placeIn = g => {   // occasion + year of a gift
+      if (oSel === 'wish') { g.wish = true; delete g.occ; delete g.year; return; }
+      const wasWish = g.wish; delete g.wish;
+      if (oSel === 'xmas') delete g.occ; else g.occ = oSel;
+      if (wasWish || !g.year) g.year = isWish() ? THIS_YEAR : year;
+    };
     let photoId;
     try {
       if (pendingPhoto) {
@@ -944,24 +1478,24 @@
 
     if (editing) {
       const g = editing, old = g.photoId;
-      Object.assign(g, fields, { personId: findOrCreatePerson(chosen[0]).id });
+      Object.assign(g, fields, { personId: findOrCreatePerson(chosen[0]).id }); placeIn(g);
       collapsed.delete(g.personId); saveCollapsed();
       if (photoId) g.photoId = photoId;
       else if (pendingPhoto === null) delete g.photoId;
       if (old && old !== g.photoId) await dropPhoto(old, g);
       touch(g);
-      save(); render(); dlg.close(); toast('Uloženo');
+      save(); render(); dlg.close(); toast(oSel !== occ ? `Uloženo do: ${(occById(oSel) || {}).name}` : 'Uloženo');
       return;
     }
     const people = chosen.map(findOrCreatePerson);
     people.forEach(p => collapsed.delete(p.id)); saveCollapsed();
     for (const person of people) {
-      const g = touch({ id: uid(), created: Date.now(), year, personId: person.id, ...fields });
+      const g = touch({ id: uid(), created: Date.now(), year, personId: person.id, ...fields }); placeIn(g);
       if (photoId) g.photoId = photoId;
       state.gifts.push(g);
     }
     save(); render(); dlg.close();
-    toast(people.length > 1 ? `Přidáno pro ${people.length} ${plural(people.length, 'osobu', 'osoby', 'osob')}` : `Přidáno – ${people[0].name}`);
+    toast((people.length > 1 ? `Přidáno pro ${people.length} ${plural(people.length, 'osobu', 'osoby', 'osob')}` : `Přidáno – ${people[0].name}`) + (oSel !== occ ? ` (${(occById(oSel) || {}).name})` : ''));
   });
 
   $('#giftDelete').onclick = async () => {
@@ -980,6 +1514,8 @@
     $('#personDlgTitle').textContent = p ? p.name : 'Nová osoba';
     $('#pName').value = p ? p.name : '';
     $('#pBudget').value = p && p.budget ? String(p.budget) : '';
+    $('#pBd').value = p && p.bd ? toInputDate(p.bd, 1900) : '';
+    $('#pNd').value = p && p.nd ? toInputDate(p.nd) : '';
     $('#personDelete').classList.toggle('hidden', !p);
     pdlg.showModal();
     if (!p) setTimeout(() => $('#pName').focus(), 50);
@@ -992,8 +1528,12 @@
     if (!b.valid) return $('#pBudget').focus();
     const clash = state.people.find(x => x !== editingP && x.name.toLowerCase() === name.toLowerCase());
     if (clash) { toast('Tohle jméno už v seznamu je'); return; }
-    if (editingP) touch(Object.assign(editingP, { name, budget: b.value }));
-    else state.people.push(touch({ id: uid(), name, budget: b.value }));
+    const bdv = $('#pBd').value, ndv = $('#pNd').value;
+    // a birthday keeps its year only when it is a real one (not the placeholder 1900 and not in the future)
+    const bd = !bdv ? '' : (+bdv.slice(0, 4) !== 1900 && +bdv.slice(0, 4) <= THIS_YEAR ? bdv : bdv.slice(5));
+    const dates = { bd, nd: ndv ? ndv.slice(5) : '' };
+    if (editingP) touch(Object.assign(editingP, { name, budget: b.value }, dates));
+    else state.people.push(touch({ id: uid(), name, budget: b.value, ...dates }));
     save(); render(); pdlg.close();
   });
   $('#personDelete').onclick = async () => {
@@ -1006,6 +1546,51 @@
     state.people = state.people.filter(x => x !== p);
     save(); render(); pdlg.close();
   };
+
+  /* ---------- statistics ---------- */
+  let statYear = THIS_YEAR;
+  function renderStats() {
+    const yearsAll = [...new Set(state.gifts.filter(g => !g.wish).map(yearOf))].sort((a, b) => a - b);
+    if (!yearsAll.includes(statYear)) yearsAll.push(statYear), yearsAll.sort((a, b) => a - b);
+    $('#statYear').textContent = statYear;
+    $('#statYears').querySelector('[data-d="-1"]').disabled = !yearsAll.some(y => y < statYear);
+    $('#statYears').querySelector('[data-d="1"]').disabled = !yearsAll.some(y => y > statYear);
+    const of = y => state.gifts.filter(g => !g.wish && yearOf(g) === y);
+    const gs = of(statYear), bought = gs.filter(g => g.bought);
+    const spent = sum(bought, g => g.price), prev = sum(of(statYear - 1).filter(g => g.bought), g => g.price);
+    if (!gs.length) { $('#statsBody').innerHTML = `<p class="none-match">V roce ${statYear} zatím nic.</p>`; return; }
+    const diff = prev ? Math.round((spent - prev) / prev * 100) : null;
+    const byPerson = state.people.map(p => [p, sum(bought.filter(g => g.personId === p.id), g => g.price)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+    const byOcc = occList().filter(o => o.id !== 'wish').map(o => [o, sum(bought.filter(g => occOf(g) === o.id), g => g.price), gs.filter(g => occOf(g) === o.id).length]).filter(x => x[2]);
+    const counts = new Map(); gs.forEach(g => { const k = norm(g.title); counts.set(k, [(counts.get(k)?.[0] || 0) + 1, counts.get(k)?.[1] || g.title]); });
+    const top = [...counts.values()].sort((a, b) => b[0] - a[0])[0];
+    const dear = [...bought].sort((a, b) => (b.price || 0) - (a.price || 0))[0];
+    const bar = (label, val, max, extra = '', cls = '') => `<div class="st-row ${cls}"><span>${label}</span><em>${money(val)}${extra}</em><i><u style="width:${max ? Math.max(2, val / max * 100) : 0}%"></u></i></div>`;
+    const maxP = byPerson[0]?.[1] || 0, maxO = Math.max(0, ...byOcc.map(x => x[1]));
+    const perYear = [...new Set([...yearsAll])].map(y => [y, sum(of(y).filter(g => g.bought), g => g.price)]).filter(x => x[1] > 0);
+    const maxY = Math.max(0, ...perYear.map(x => x[1]));
+    $('#statsBody').innerHTML = `
+      <div class="st-big"><div><small>Utraceno za rok ${statYear}</small><b>${money(spent)}</b></div>
+        <small>${diff === null ? (prev ? '' : 'loni bez záznamů') : `<span class="${diff > 0 ? 'st-up' : 'st-down'}">${diff > 0 ? '+' : ''}${diff} %</span> proti loňsku<br>(${money(prev)})`}</small></div>
+      <div class="st-grid">
+        <div>Dárků<b>${gs.length}</b></div>
+        <div>Obdarovaných<b>${new Set(gs.map(g => g.personId)).size}</b></div>
+        <div>Průměr na osobu<b>${byPerson.length ? money(spent / byPerson.length) : '–'}</b></div>
+        <div>Průměrný dárek<b>${bought.filter(g => g.price).length ? money(spent / bought.filter(g => g.price).length) : '–'}</b></div>
+        <div>Nejčastější dárek<b>${top && top[0] > 1 ? `${esc(top[1])} ×${top[0]}` : '–'}</b></div>
+        <div>Nejdražší dárek<b>${dear && dear.price ? `${esc(dear.title)} · ${money(dear.price)}` : '–'}</b></div>
+      </div>
+      ${byOcc.length > 1 ? `<div class="st-h">Podle příležitosti</div>${byOcc.map(([o, v, n]) => bar(`${o.icon} ${esc(o.name)} · ${n}`, v, maxO, '', 'sage')).join('')}` : ''}
+      ${byPerson.length ? `<div class="st-h">Komu nejvíc</div>${byPerson.map(([p, v]) => bar(esc(p.name), v, maxP)).join('')}` : ''}
+      ${perYear.length > 1 ? `<div class="st-h">Po letech</div>${perYear.map(([y, v]) => bar(String(y), v, maxY, '', y === statYear ? '' : 'sage')).join('')}` : ''}`;
+  }
+  $('#btnStats').onclick = () => { statYear = isWish() ? THIS_YEAR : year; renderStats(); $('#statsDlg').showModal(); };
+  $('#statYears').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    const ys = [...new Set(state.gifts.filter(g => !g.wish).map(yearOf))].sort((a, b) => a - b);
+    const d = +b.dataset.d, next = d < 0 ? ys.filter(y => y < statYear).pop() : ys.find(y => y > statYear);
+    if (next) { statYear = next; renderStats(); }
+  });
 
   /* ---------- photo viewer ---------- */
   async function showPhoto(id) {
@@ -1041,7 +1626,7 @@
       const data = JSON.parse(await f.text());
       if (data.app !== 'seznam' || !data.state || !Array.isArray(data.state.people)) throw 0;
       if (!confirm('Nahradit současný seznam obsahem zálohy?')) return;
-      state = { people: data.state.people, gifts: data.state.gifts || [], deleted: data.state.deleted || {} };
+      state = { people: data.state.people, gifts: data.state.gifts || [], deleted: data.state.deleted || {}, events: data.state.events || [] };
       try {
         await photos.clear();
         for (const [k, v] of Object.entries(data.photos || {})) await photos.set(k, v);
@@ -1103,6 +1688,7 @@
       if (p.ou && !(ord.get(p.id)?.ou >= p.ou)) ord.set(p.id, { o: p.o, ou: p.ou });
     people = people.map(p => { const x = ord.get(p.id); return x && x.ou !== p.ou ? { ...p, o: x.o, ou: x.ou } : p; });
     let gifts = mergeList(local.gifts || [], remote.gifts || [], deleted);
+    const events = mergeList(local.events || [], remote.events || [], deleted);
     // same name added on two devices -> keep one person, move the gifts over
     const byName = new Map();
     people = people.filter(p => {
@@ -1114,9 +1700,9 @@
     });
     const ids = new Set(people.map(p => p.id));
     gifts = gifts.filter(g => ids.has(g.personId) || (deleted[g.id] = Math.max(g.u || 0, Date.now()), false));
-    return { people, gifts, deleted };
+    return { people, gifts, deleted, events };
   }
-  const pick = s => ({ people: s.people || [], gifts: s.gifts || [], deleted: s.deleted || {} });
+  const pick = s => ({ people: s.people || [], gifts: s.gifts || [], deleted: s.deleted || {}, events: s.events || [] });
 
   async function syncPhotos() {
     const r = await gh('/contents/photos');
@@ -1222,7 +1808,31 @@
     $('#syncOff').classList.toggle('hidden', !sync);
     $('#syncGo').textContent = sync && syncState === 'busy' ? 'Synchronizuji…' : sync && syncState !== 'err' ? 'Synchronizovat teď' : (sync ? 'Uložit a zkusit znovu' : 'Připojit');
   }
+  let repoLookup;
+  async function findRepos() {
+    const token = $('#sToken').value.trim();
+    const pick = $('#repoPick');
+    if (!/^(github_pat_|ghp_)\w{20,}/.test(token)) { pick.classList.add('hidden'); return; }
+    try {
+      const r = await fetch('https://api.github.com/user/repos?per_page=100&sort=updated', { cache: 'no-store',
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } });
+      if (!r.ok) throw 0;
+      const repos = (await r.json()).filter(x => x.private && (!x.permissions || x.permissions.push)).map(x => x.full_name);
+      if (!repos.length) { pick.classList.add('hidden'); return; }
+      if (repos.length === 1) { $('#sRepo').value = repos[0]; pick.innerHTML = `<span class="hint ok">✓ Našel jsem úložiště ${esc(repos[0])}</span>`; }
+      else pick.innerHTML = '<span class="hint" style="width:100%">Vyber úložiště:</span>' + repos.map(n => `<button type="button" class="chip${n === $('#sRepo').value ? ' on' : ''}" data-r="${esc(n)}">${esc(n)}</button>`).join('');
+      pick.classList.remove('hidden');
+    } catch { pick.classList.add('hidden'); }
+  }
+  $('#sToken').addEventListener('input', () => { clearTimeout(repoLookup); repoLookup = setTimeout(findRepos, 500); });
+  $('#repoPick').addEventListener('click', e => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    $('#sRepo').value = b.dataset.r;
+    $('#repoPick').querySelectorAll('[data-r]').forEach(x => x.classList.toggle('on', x === b));
+  });
   function openSync() {
+    $('#repoPick').classList.add('hidden');
+    $('#syncGuide').open = !sync;
     $('#sRepo').value = sync ? sync.repo : defaultRepo();
     $('#sToken').value = '';
     fillSyncDlg();
