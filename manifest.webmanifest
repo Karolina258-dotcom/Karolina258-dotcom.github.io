@@ -1,6 +1,6 @@
 {
-  "name": "Seznam",
-  "short_name": "Seznam",
+  "name": "Dárkovník",
+  "short_name": "Dárkovník",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
